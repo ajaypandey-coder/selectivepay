@@ -138,7 +138,7 @@ if (!function_exists('getInvoiceStatusButtonClass')) {
     {
         if ($status == 'pending') {
             return "label label-lg label-default";
-        } else if ($status == 'paid') {
+        } else if ($status == 'succeeded') {
             return "label label-lg label-success";
         } else if ($status == 'overdue') {
             return "label label-lg label-danger";

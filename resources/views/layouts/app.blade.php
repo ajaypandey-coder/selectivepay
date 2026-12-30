@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" type="image/png" href="{{asset('assets/images/favicon.png')}}">
     <title>@hasSection('page_title')@yield('page_title')@endif</title>
-    <link rel="shortcut icon" href="{{asset('assets/images/favicon.ico')}}" type="image/x-icon">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{asset('assets/images/apple-touch-icon.png')}}" />
+    <link rel="shortcut icon" href="{{asset('assets/images/selective-pay-fav.png')}}" type="image/x-icon">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Google font-->
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
@@ -22,7 +21,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css?v1.1') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/jquery.mCustomScrollbar.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets\css\select2\select2.min.css') }}">
-     <!-- DataTables Bootstrap 4 CSS -->
+    <!-- DataTables Bootstrap 4 CSS -->
     <link rel="stylesheet" href="{{asset('assets/css/dataTable/dataTables.bootstrap4.min.css')}}">
 
     @yield('style')
@@ -82,20 +81,26 @@
             </div>
         </div>
     </div>
+
     <!-- Pre-loader end -->
     <div id="pcoded" class="pcoded">
         <div class="pcoded-overlay-box"></div>
         <div class="pcoded-container navbar-wrapper">
             <!-- Tob navbar -->
+            @auth
             @include('layouts.navbars.auth.nav')
             <!-- End Tob navbar -->
-
+            @endauth
             <div class="pcoded-main-container">
+                
                 <div class="pcoded-wrapper">
-                  <!-- Left Side navbar -->
-               @include('layouts.navbars.auth.sidebar') 
-               <!-- End Left navbar -->  
+                    <!-- Left Side navbar -->
+                   
+                    @include('layouts.navbars.auth.sidebar')
+                    @auth
+                    <!-- End Left navbar -->
                     <div class="pcoded-content">
+                        @endauth
                         <!-- Page-header start -->
                         <!-- Page-breadcrum start -->
                         @yield('breadcrumb')
@@ -106,29 +111,33 @@
                                 <div class="page-wrapper">
                                     <div class="page-body">
                                         <div class="row">
-                                        <div class="col-sm-12">
+                                            <div class="col-sm-12">
                                                 <div class="flash-message">
                                                     @include('flash-message')
                                                 </div>
                                             </div>
-                                                <!-- Content Area --->
-                                                @yield('content')
+                                            <!-- Content Area --->
+                                            @yield('content')
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                         @auth
                     </div>
+                     @endauth
                     <div id="styleSelector"> </div>
                 </div>
             </div>
         </div>
     </div>
+
+
     <!--   Core JS Files   -->
     <script type="text/javascript" src="{{ asset('assets/js/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/js/validateJs/jquery.validate.min.js')}}"></script>
     <script src="{{ asset('assets\js\select2\select2.min.js')}}"></script>
-        <!-- DataTables JS -->
+    <!-- DataTables JS -->
     <script src="{{asset('assets/js/dataTable//jquery.dataTables.min.js')}}"></script>
     <script src="{{asset('assets/js/dataTable/dataTables.bootstrap4.min.js')}}"></script>
 
@@ -151,4 +160,5 @@
 
     @stack('dashboard')
 </body>
+
 </html>

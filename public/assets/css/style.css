@@ -287,7 +287,7 @@ strong {
 
 .card .card-header h5:after {
     content: "";
-    background-color: #b71c1c;
+    background-color: rgb(51, 182, 81);
     position: absolute;
     left: -20px;
     top: 0;
@@ -11545,7 +11545,7 @@ body[themebg-pattern="theme6"] {
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item li .pcoded-submenu li.active>a,
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item li .pcoded-submenu li:hover>a {
-    color: #11c788 !important;
+    color: #33b651 !important;
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item li .pcoded-submenu li.active>a {
@@ -11553,11 +11553,11 @@ body[themebg-pattern="theme6"] {
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item li:hover>a {
-    color: #11c788 !important;
+    color: #33b651 !important;
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item li:hover>a .pcoded-micon {
-    color: #11c788 !important;
+    color: #33b651 !important;
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item li:hover>a:before {
@@ -11565,7 +11565,7 @@ body[themebg-pattern="theme6"] {
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .pcoded-item>li.active>a {
-    background: #11c788;
+    background: #33b651;
     color: #fff !important;
 }
 
@@ -11582,7 +11582,7 @@ body[themebg-pattern="theme6"] {
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme7"] .searchbar-toggle {
-    color: #11c788;
+    color: #33b651;
 }
 
 .pcoded .pcoded-navbar[active-item-theme="theme8"] .pcoded-item li .pcoded-submenu li.active>a,

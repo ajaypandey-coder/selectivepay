@@ -4,7 +4,7 @@
 
 @section('content')
 
-<body themebg-pattern="theme2">
+<body themebg-pattern="theme0">
   <!-- Pre-loader start -->
   <div class="theme-loader">
       <div class="loader-track">
@@ -71,7 +71,7 @@
                           <form role="form" method="POST" action="/login" class="md-float-material form-material">
                             @csrf
                             <div class="text-center">
-                                <img src="{{ asset('assets/images/auth/logo-login.png') }}" alt="logo.png" style="width:220px;" >
+                                <img src="{{asset('assets/images/selective-pay.png')}}" alt="logo.png" style="width:220px;" >
                             </div>
                             <div class="auth-box card">
                                 <div class="card-block">

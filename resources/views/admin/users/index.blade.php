@@ -1,5 +1,5 @@
 @php
-    $title = 'Merchant List';
+    $title = 'Merchants List';
 @endphp
 @extends('layouts.app') 
 @section('page_title', __($title))

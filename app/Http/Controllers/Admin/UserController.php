@@ -59,7 +59,7 @@ class UserController extends Controller
                     ->whereNot('type', '1')
                     ->where(function ($q) {
                         $q->whereNull('partner_id')
-                        ->orWhereHas('partner.merchants');
+                            ->orWhereHas('partner.merchants');
                     });
                 $recordsTotal = (clone $baseQuery)->count();
 
@@ -98,14 +98,16 @@ class UserController extends Controller
                     $partner  = $user->partner;
                     $merchant = $partner?->merchants?->first();
 
-                    // Render Partner Key ID with a copy button when available
+                    // Render Partner Key ID cleanly with closing div in the right branch
                     $partnerKeyHtml = $partner?->key_id
-                        ? '<div class="prt-kay d-flex align-items-center"><code style="background:transparent;display:inline-block;">' . e($partner->key_id) . '</code>
-                        <button type="button" class="btn btn-sm btn-link p-0 ml-1 copy-key-btn"
-                            data-copy="' . e($partner->key_id) . '" title="Copy Partner Key ID">
-                            <i class="fa fa-copy text-primary"></i>
-                        </button>'
-                        : '<span class="text-muted">-</span></div>';
+                        ? '<div class="prt-kay d-flex align-items-center">
+                            <code style="background:transparent;display:inline-block;">' . e($partner->key_id) . '</code>
+                            <button type="button" class="btn btn-sm btn-link p-0 ml-1 copy-key-btn"
+                                data-copy="' . e($partner->key_id) . '" title="Copy Partner Key ID">
+                                <i class="fa fa-copy text-primary"></i>
+                            </button>
+                        </div>'
+                        : '<span class="text-muted">-</span>';
 
                     // Check if real ValorPay credentials are configured for this merchant
                     $isConfigured = $merchant
@@ -137,7 +139,8 @@ class UserController extends Controller
                         : ($user->created_at?->format('M d, Y') ?? '-');
 
                     $editUrl   = route('users.edit', $user->id);
-                    $deleteUrl =  route('merchants.destroy', $user->id);
+                    // Pass $user->id to users.destroy (or $merchant->id if calling merchants.destroy)
+                    $deleteUrl = route('users.destroy', $user->id);
                     $csrfField = csrf_field();
                     $methodDel = method_field('DELETE');
 
@@ -161,13 +164,13 @@ class UserController extends Controller
                                     </a>
                                 </form>
                             </div>
-                        </div>'; 
+                        </div>';
 
                     return [
                         'name'         => e($user->name),
                         'email'        => e($user->email),
                         'partner_key' => $partnerKeyHtml,
-                        'phone'        => e('8080808080'),
+                        'phone' => e($partner?->phone ?? '-'),
                         'valor_status' => $merchantHtml,
                         'status'       => '<label class="' . e($statusClass) . '">' . e($statusLabel) . '</label>',
                         'created_at'   => e($createdAt),
@@ -202,7 +205,7 @@ class UserController extends Controller
     }
 
 
-   /**
+    /**
      * Show the edit form for a user, linked partner, and ValorPay merchant credentials.
      */
     public function edit($id)
@@ -375,5 +378,35 @@ class UserController extends Controller
                 ->with('error', 'Unable to soft delete merchant.');
         }
     }
-    
+
+
+    /**
+     * Soft delete user, soft delete linked merchants, and deactivate partner.
+     */
+    public function destroy($id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                $user = User::findOrFail($id);
+
+                if ($user->partner_id) {
+                    Merchant::where('partner_id', $user->partner_id)->delete();
+                    Partner::where('id', $user->partner_id)->update(['is_active' => false]);
+                }
+
+                $user->delete();
+            });
+
+            return redirect()->route('users.index')
+                ->with('success', 'User and merchant soft deleted successfully.');
+        } catch (\Throwable $e) {
+            Log::error('Failed to soft delete user', [
+                'user_id' => $id,
+                'error'   => $e->getMessage(),
+            ]);
+
+            return redirect()->back()
+                ->with('error', 'Unable to delete user: ' . $e->getMessage());
+        }
+    }
 }

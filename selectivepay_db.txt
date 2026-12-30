@@ -1,0 +1,574 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.2
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost:3306
+-- Generation Time: Dec 30, 2026 at 11:08 AM
+-- Server version: 8.0.30
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `selectivepay_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cache`
+--
+
+CREATE TABLE `cache` (
+  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expiration` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cache_locks`
+--
+
+CREATE TABLE `cache_locks` (
+  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `owner` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expiration` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `failed_jobs`
+--
+
+CREATE TABLE `failed_jobs` (
+  `id` bigint UNSIGNED NOT NULL,
+  `uuid` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `idempotency_keys`
+--
+
+CREATE TABLE `idempotency_keys` (
+  `id` bigint UNSIGNED NOT NULL,
+  `partner_id` bigint UNSIGNED NOT NULL,
+  `key` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `request_hash` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `response_status` smallint UNSIGNED NOT NULL,
+  `response_body` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `idempotency_keys`
+--
+
+INSERT INTO `idempotency_keys` (`id`, `partner_id`, `key`, `request_hash`, `response_status`, `response_body`, `created_at`, `updated_at`) VALUES
+(1, 1, 'idem-1798111229', '51aa3f6ce2f9007626014d3f911f71f3f2fc767ef5321f37383bb197a1ec3ee1', 201, 'eyJpdiI6InhqRElPTTFsa1hDT3VjQlYvTHM3SWc9PSIsInZhbHVlIjoicUYyb2FHTkpRSGVZS204bXk3NTByK1BUVU80UEZKOVFPM2hETWN5RisxaitpN3FwRDdaUGlGc0w1dGVVT0xSN09NZEU3WnQxeENwSmpobCt3QlBvM2MvSGNudVdWYTlabkU5VHBNdTF5Z0JJMjZmMEpuRWo4OXdVREx5UmpFM2ljUjA1OHptMk5kUldZYkFlaVM2cXhBSXRFZXQ1MmJsLzVEdFRCVzM4VmlUbUx6YzdRNWRmK2ZqcUdCRVg4S3o2eWRQek15eTZYb0ZPS3BlTTdXdU1vMzhQOVVkUWMvcEx6M3p3N1dTVUY2UXZNbnpNTElqaGlxM0M1N2NwVGRxVmtkUGJCWUFZblhtVFE1dERpSUwwUGozcFpyV0lrNmhpdUdJdGE0My9RTHl3Tm90WEcyeG8vbFhIbm1KNFlkYUhSa2lSY215SU1GL3hHSW5qMWs2TnEwbXlGMU91Rmp0UUdVSWRXQkFhVHJ2ci9wMnNOVmMxSkFQb0ZRcGxnK0FWa1BkbStUZVY2Z3kxQWZybmx2eUE5ZFBGVmRiNEdlQ1JtTGU3Z2JZVWgzUktuMk1SVEkwQ0lsOWs4SjBldStreCIsIm1hYyI6ImUwMzZiOWFhYWU5NmFlOTUyM2QyZjczMzAzODg5M2E4YzA2NWUzMDg3Y2ZjN2Y5N2Q4NzNlZGMzNzg2ZmVhNDUiLCJ0YWciOiIifQ==', '2026-12-24 05:50:30', '2026-12-24 05:50:30'),
+(2, 1, 'idem-1798114241-d1ed9c', '1fc35eb392219f9a393b2c9eaac5beecc65ef3fe8c009fd9506a3ad14642d18d', 201, 'eyJpdiI6InVTVnlSRGtvbGZaaUV1SjJ6eVRBd0E9PSIsInZhbHVlIjoiQjVpZWVkcFEycjlhZ0tqOExYV09pQjdGMG1GL01oV1VWZDNkRnJzaklpVjFwbG5taGFuZ0JKMGlzbHZmTms2dWk4SVpkV2pXMzRuZy9jRTNGUWkyL2tyakV3dVhNWU4yWkpIQ1VMd0dLV2RRMlVvUmZmUmJJNktjTUxpY3BJaDJQN0JhK1JUZ21zY2MveklZcDJEelpZNENYTVl4SUpZTUhXd3N2aXYyellwS3NObHgyNjMrNVl4Qlppandnb3FQS0NVWW02WVlCd0tzTjltL09JZGFUUWdMVWdjQy9YOGJIN0ljcUxKckFjMmNLTW9FZFdvM1ZDWExkZXRrUHRKQlZGYWxkcWZvVzhnS0JSRm5jNmV5RHFacUgvNHg3eG1Wbi9ocGVmcDA2NHZrelozRkk1aUZQTDVOUlY5RWhQZ0JWdi9ESHBlL0V3YjNzMDlkN3UxNG15cVJkOEszeWozRDNBUXhncEJJZTJ6c3l4RzBkYWxGUnZ3SUQ5cFpCUktkc01ZSU1pMG1TdGtteDdYbUQ0eFBoMnlrMlJmUFFyMU94UUx3OU05TU8zb1BsLzdEckpRcmF2NWNhYVNOSnV5MyIsIm1hYyI6IjA1YjMyZGJhZWNhZWVlMzVhNDJjMGRkN2JiMTBmOGEzOGFlZDdhZGIxYTAwMjE1NmI3NDBiN2Q3NzI5MDRiNTciLCJ0YWciOiIifQ==', '2026-12-24 06:40:42', '2026-12-24 06:40:42'),
+(3, 1, 'idem-1798114284-45a938', 'aae2aee0014f13e3488c206319e40b7451888f6566c7d97d2348af51243dc981', 201, 'eyJpdiI6IjZJdXlzbXBNcWN0Q0NFUFNwQUp1NlE9PSIsInZhbHVlIjoiVmlUcjBjQ0tQeXdzdGxRWTFhODA1SUdOMjBMSFhyRXJtTEJTV1lxU2R4eUhBWkRKclJ4ZFVVV2xJUlJiM2V2UUtZbTRzR0cxV3d6Wk90SHZhNmx5MmlVM3I1QzA3NFpacFZKVGFScWZkOTJEREpvMEl3eVc4cE5abzlYNkN6VEFlZ0xFM0NBQWgzakMrZlhPQ3RCOEE1S0JKeTh6UC9ERDVNeng3M1owMzVlNzFsalRqL0UwZ1ZhVkptSkFvdG9CSm0yMUJSUlhGMUM1TVB6cW13S0EweFhOWDJTU053Ujh1aXR6ZjdNOUs4Y1BlUXczajlKZFBtdnQxOUFJNHgwZ2YwWWkreWRXcm94dnh3NGJ6NCtvZEMyVXdrcGQ2UTlHWTVHSmdTOUZJN1FLcktOVjN2ZjVwOXlNOTU2TTgyd2Q1NzMxV3BvUVJ2eWN4UlVLbS9ZYlkzNEFZYlVLYWE3dW9ydjVrYUJSclhKV2hscUNWR2h3bmVVakhxTldBTkdFWVBoS3YwZlVUcTFlUEhPbS9PQ09mMHpsNlNnS1UxdUlGdlpRbHF0bHNZdzVHV0NxbUZFa3JVaWRDek40QTZhVyIsIm1hYyI6Ijk2ZTI3N2FiNmRiMGQ1YmQ3YWU2NDkwZWU1Y2MxZWMyYzVkYmM4MWEwNWVkZTg0MzkzYjEyODAxOGNmYWIzYmEiLCJ0YWciOiIifQ==', '2026-12-24 06:41:25', '2026-12-24 06:41:25'),
+(4, 1, 'idem-1798115353-2e3d31', 'e0ffb73f179aa86183476c7185c1c91c3fee7a0e320df4369f2df73e38afe4e1', 200, 'eyJpdiI6ImN5NXNScHd0bm05NVVxaTVXaEdjRGc9PSIsInZhbHVlIjoiNHJqcmlRYmdpUzhia253b3d2R0UvU3Z2UkhOTHJOOGROU3hKZmFXdGtlUXJpbWZMUDRGNXFRZzk0MUdYOVkrZkFBUnhGcHpuTDM0ck1SV2c5Ui8wRW5Vd0ZYWTVFSXROb0lybnZIcCtieWErZkV3VUVWcEEwNngrcDNFMGRPUmcvNUwwb3JuY1BxM3BOUHlFWnF3OE5zR0tZa255QXFud3d1ZUtONEhYeUdOVE1aR2R0Ny9YQ1gzWWtZcUIvdVVmSDFXYnlqcGI2V08vV3MrNHVvQXRnbUM2WVluU1pJNi9xUHpOSTFmS2Zqa1NLS0pNTUd3K25WK3JzTGNEeU1pVWVoem1ZQ216cmpBM1M5QjR0Vm9YQVJpdEJmL2RXc3ZybWFDL3kzNk9qVk9IN0xkMFFLenlpVHMvMk1ET290OXVxcno3enBHeXZQcURGdGt2MW4xb3NRbkY3b1l5YkhDeUswU0tGdXNHbHpVV3NnWlVWdzBJZGV1QW5tdzJEcVFobzQ5WU5ZcFJadXFBRlpCSjFhUkNLN2ZHQUNnenJtSFB5MEpCSTQ1QlczTEtUZFhIendqNFVjdkVCZHU5SFNTVnBpNzYwNkxaMkdZU2R3bE9Mb2N2NyttbUt6Q3RlM2FBR3FXYzNKOFAxY2hFNldTb2hHSi9LdEkyb1FmTnRBNk8xWEdhWmljNlh0VndCWGgzckVVZ3R3PT0iLCJtYWMiOiI4MjZlNDcyOTBiY2NmZGJkZjk5NThmMzAyNGRhZjE1YzAzZDczNjBiNDljZjJlYjBkY2JiNTA5ZWU0OGY2ZTRlIiwidGFnIjoiIn0=', '2026-12-24 06:59:13', '2026-12-24 06:59:13'),
+(5, 1, 'idem-1798115402-6342f0', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 200, 'eyJpdiI6InN2VUJJK2F4ZWFSc2JSMmp0TTN0SVE9PSIsInZhbHVlIjoielRpOTFoYTh3dFB5bWt1aDFlRnluTTI0VHdYNHV1NTNnRnU5d3ZmKzE5N05ZaUdLNVYwcTVOYzRCK0lqMjlKdWJjbWtQMU93WUlKbGdDUytOeHcwL3pkdkwzZkxCSkVqMHRjdW1yU2xuQU5CNkxPQVhoeUdZWHpuVUJVbnl2NERlWkZFaUJVRXhxNkk2QjZQaDdWQy9UM005a3c2cU4yU21IeCtLQ3ZmbUZCZTlQb3ZnQUZZcENPdTE0blA2dURDbTU2SStVcHJCUGJRSHdjWkdXeDI4ck4zbWYwNjVHUzViU0c0eDJ4NmlOeWVOTUhTNFJ6SUZEbUZ3elRYdnE1bm1Hd1lDRTFEWmN0ZUlQaWFzQmVTOU8vMVRaTzhDWHBzSEhRa3I0R3N4TTBPMWozR1F1Q0VSaTcxWU9sNFhoaTNoN1FDNEUxc01YOUdDRWpUNko4VndVbXV4aG9yNlFITENZeVdhSjdIS1NtVGFwTzVaYWZad3VRQS9vbHhqaWQxVHFzNVd1TEN1bDA2UzBxZXpQUFlGUElYY281Q0FXdUJnK0dKdCtYNjNzdVNCemFuQ2tMbmxQV0FCUHd2UlBhZzQ4MXNvRTNXWDdseExJUFFwcG1HN0p6ck1tSjhiajMyZG40T25LSzREODdpZWNFS0VUU2ZjcHIwQmQ4VE5tZU9FVkd6Wm9yOG1BNExzWE14UjRpUkZRPT0iLCJtYWMiOiJjNjI0Mjg2M2MxNjhiNDg1Y2UzZjM3MzhiY2NjMjA2Zjg1MzA2Nzc2ZGM1ZjFhNjRjMmJmZWE3ZWJiMjM2OWY5IiwidGFnIjoiIn0=', '2026-12-24 07:00:03', '2026-12-24 07:00:03'),
+(6, 1, 'idem-1798115706-9c2305', 'b9f7a42d6d1119331f5c3298e317851d7c3e98fe7c1b45d55b89c1d6114659c4', 201, 'eyJpdiI6Ild5N0Nid1g2KzJtOGxHVnZqSVNjdnc9PSIsInZhbHVlIjoiN2RUTldNbHJWU1NsTWNFODJMb2lLdWtMOHdiVHFUamh1WFFWWDMwK080aVhHVndudlBTWnlyMnViZW1CSHphV2l4MmRLSnFhcDhMUjJWekgxWWd4M2x0SHhxMGd5bHZRTnRtSmQ4TndGNE91RDg3dmt1YUtkQzhkYmZsWFN0Tk9kT2s5TGhWc3FkaWRBZ2I2QUhXaHVQcEE2bldGU2d5WmVvRG93bDVKcVJ2Q0pPblBPT0szQVJpYUMzQ2FwMEtIQnRsRVBPVDVweFVvUkxzRjVFQmZ1WS9qSk1abmJEZ2J6Um0rQmtCYnNRVGdDdmdISWxBVFRrWmkvellwbXc0cHNQcFI1TlEvMlJvcWNSS0pYTFluaGc4RkJBSDUxMkxsa0FVOEFHQnNzWTZSajZ3SitBamowUWlxUEJTS0d1c1RsUUxQNnlvN1NPU0hqcEJCOTlhZGVYRHoxTlNyUE03dHZlRVprcitEUGRoS1MzVHhqcGlLSjV5UjNuU3BHSGQyNmZVcnZJUDVGbDQ0T0RNVS9ObXdReGdHdkJTSmpzYzljMDEreUJSTGFOU2svNVFpWkRackZWWm1CeEVVcE1NdXoxdkdPSEszejVNck1mZElTZ2NodHVDZjVuUGNXMEQ0dEF5NGs5emJ0QUtqdHFTOXh4NWUvbFVUdjhZQ0djaFBtT1drano5OU02VnUzeC9oVHBxZjJRPT0iLCJtYWMiOiIzNmMwMzhiNzIwNWM2NDFjNTI1MDIxMjdhYTgyZDVhZGM0YTdjYTlhMzJlZTcyMWNmMDMzYTZmNTc0MzkxZmJjIiwidGFnIjoiIn0=', '2026-12-24 07:05:06', '2026-12-24 07:05:06'),
+(7, 1, 'idem-1798115715-5bbe52', 'e0ffb73f179aa86183476c7185c1c91c3fee7a0e320df4369f2df73e38afe4e1', 200, 'eyJpdiI6IlhtRGhySVU0UGx2d1BZZnF5ZXllOGc9PSIsInZhbHVlIjoiV1hGajg4MXJxWC9JWitWbXREY1hGdk1rVGtHNVBuS2ovKytvVk10YzNOY25DaERNVkdtcUNwVm1PWmwrOU5LY0RRWDY3dkRVT3o4VlVHYzFrcnFNckR1NXBqMkh2UFllTG5wd1NRcWt6SlVoNllQbUZ1UGVqNmNNUWUwVkVTaE0yMmN0ZXRuWmo0WjFaT2JUOTgyQSsrVmZnR3ZmUmExSmZNMENUdnVEVWFVTFhLQ05UNm4zcWZzdzFLc0dOUTBPcHc4MGNVcEhSazFvMGtzY0F2aUZsRzJhTHlFUW5CYWhHckNhYjEwYWJ2cjlBQ0FHTzhjcGZIRU0zc05GZWJ0alE3a01tTml5b2JybG5wWnBhOHFXMFM4U3ZVZDNpZ0VGRDkyTUFaMDBEWmFmNTBJOTVWMHIrdzc1UHdQM09ycTNBMnBMWUZqYmY5cFg2cjJDSkNuOU83VDMzTzVSNm5nQzIxQzB1NzMrNW82S0NDYzR5RUJvZnRBY3ZhTWprRVJlNzVmcjlEODRYTVhEV25EK1Ivallib0lwWDhwMzZvd1hna25BV0svNVhhSloySWNXTE8yRjZaU3E2S2xta1IwRll3Z1d1NHJXT294MGZUaW8yTFRFcmtQNFArcWl6cEpUSWcxZjVGSU9KeEc1c1RjZGM5U1VEV3RBd1ZTOE5CRXhuTHVOK2oyZlBxOEcxUFA2aTAvQnh3PT0iLCJtYWMiOiI5MDAxMWJkNjI1ZWY2YmFkZThiNTI1ZGJiNzIxYjI1NmExNDc0NzU2NmVlNDg4MmU0ZDc1ZjFjZWE3NGM2MTRiIiwidGFnIjoiIn0=', '2026-12-24 07:05:15', '2026-12-24 07:05:15'),
+(8, 1, 'idem-1798115724-c61fb1', '496109cf05e33381cade5d36961f446cb783d5c7c14e6394a1c5358198359d16', 200, 'eyJpdiI6ImJCbkFSUkNjQUZ6TzlGQTV4WW5YdlE9PSIsInZhbHVlIjoiejFsdW5PdVlQalFxZFB0a1huSWJSUHJPOFZxTUwyam5XUUJxK1FiMzhmQlFLOVU5UlVPRXV1ZzBHcWZGWmljdWNRU3BKMTlKVlFSa1pJUHpCVXQ1Ny9kN1pyeU1QcUsvMUF1YjJQWXhya05LVE1ydm9qL0VMWlRUUUtuOHpzaDZBL0YzSWZDbFUxVFRTR1AvZEFvbnhLSG9TdEpmVCs0TEJkS3hVUVdMYVNBdzhKRDZJaDRaTnh1TTdKT3I0ZFlmc3N1cSsyMXF4S01hSFE3MER2NFRjR3EwVG5MRHAvbDZrN2FXNmpTWmRxTWFoVUFDNHg2M1Via241bEJQNkFJTEQ5cTl6TFhxMDNENFg0aGw5UHpZRDVTelZ6Nk5ITjBaVndzeWZQODhSOVBHQmNPNWFsNGF2cmpPVktVeWY3aDd0ek5WUnJWcmw4bzRramNpR0dMcCtGbkV6Z2Jab1I2Y1RMRFl2bm9YdkFwaXFYL0hCaFIzN1FLTnBCdDEvZ2FDRXJQZ3M0aDVtTkVUelJsaDY0TDdTYTVRV1ZFT2NYSDZTMUd6WEc1TkxZT05UT0poMGcwbjFybkpQZkpUUmYrb1psazVIb1ZDcEJqQWpuQ3JyR1kwRGZqaE1kMkgvdXZNem82dk11YmorU2U1TGcvUHQyZktzYXB1RG5KK2d5OExWSXltTXF0cnYzVzBveFpiRVIxVXhwYS9YOUpTZVViVjU4ci82Uk5aZndFPSIsIm1hYyI6IjkxMWZkZjJmZmJmNDBjNGRjNmQ3Yzg0ODliNzg1ZGUzYWQzZGRkODNjYWU1OTZhY2MzNDQyYTBlZDE0NWJkOTIiLCJ0YWciOiIifQ==', '2026-12-24 07:05:24', '2026-12-24 07:05:24'),
+(9, 1, 'idem-1798115822-b693dd', 'a8a2710b0879c96239db5676b6f174b6b3b9bc9d115f46e1fed2296d283cb824', 200, 'eyJpdiI6Ik1XRzc5UWFCTERTcDNWQmVQQ3k2TWc9PSIsInZhbHVlIjoicG5TRHRzWGJ0OWI0L09TVlFnNlRBWnFSdHY1dDU5OERtRjQ1NkZZWDNRTzlnbVFmK3c3Z0FQWmk3b3QyQWE1MEpUYWMxYVB6Q3hxcWtCaDBRcUJHbFRJeStTbWRCT1JSbUpnRlcvaG44eUlGVTNlcTN6RGRRVWFGcDQ1aGNqdjg3VFg3cGlFUUJMWVFyOFdYN0FYclNkOHhEL0Fta2R1cXg3dzFaM0hBVEV6bmlNM0FGZG50TmZSN1NjRW1wOFQwRytLUWdqUjBDbFNCQ2JpSkU0dTkvSE95enI0K0NmL0FOMmpwMWhYRlc5OVc2S1p1NndQTDFmdURqMGJndisxYmVHUEVGVE1kdGFIbnV5YXFBWTByKzZSQWRqZGQ2TnpWaXZYVmxCOHdtN3V3RHhWenlkNkY5aVlNcWF3dHExMEFkSkdKM1VnL2lvWmY4U2JROGUzSER6b3k3a2RacUw4RCtCYTkvWmhVdXMxaGdEeFJ2ekJzd0VoaVkvaFJoSHYrcnE3OG9kdGxGS25Gcll3UUtXN0xyOW1aWXpXRjdKU01kTFEvQlp1UTdoMEN2VHp3R21zVVV0aWhNQzFuL0l3T0phbU05ZFVCNGpsMHJVTXNWMXF2eDRqNGRvaUxHMjdYL2NCRWowMXpyK2IxQ3prTzlCOFhPNEJZSU1MbzFxOHVoSlZhRDE0Mjh3elg0VzU3VXhmSExBPT0iLCJtYWMiOiIxYWY4ZDlkNjQ3YmY4MGE5YTViZWZiNGU3MzZhMzU4NmRkZTk4MGUyMzNkMmVjZGZiNTU5ODcyYWRlODBlN2UyIiwidGFnIjoiIn0=', '2026-12-24 07:07:02', '2026-12-24 07:07:02'),
+(10, 1, 'idem-1798115839-907856', 'b4f14433af96ad59e0210afb3ff63d9982250f61113d2253cc51387eb7747a43', 201, 'eyJpdiI6Imwra2NIdS9vZEtudmd5VGo1aGlaVHc9PSIsInZhbHVlIjoiSUQybjBNUTR5MTRjV1dLNTI4cmdBNmc2SGFsNlN2bFR3bGRhZThSRGNXVkJ6amJHQkRTZGJTR1FDREU4L21rTDhVWGNwbWZ2NmVMMjVFUTdvZzlwWWRuVDBvd0E1S0NCMGdQWDVsNjRuOENTV0tpZEFOWDRBMnl6S0tNZHlmMElBTGVGUDkrcVpDWnhvWG9sTytidHVNUzdnck5iZVd5NlVIRnpkU3ZNY1FsMW5md1crYlcrWCtyTnMrT3JONnp0bk1OeW1Jak1FWjdGeUhpaTVjMEZmOW8zN0k3ZE1CSFVieWF1blNKOHlaWS9FR1RrdHJUYmVXN2lHcTJmdVoyMTBpTUJ1WElmSUF4RjY3OTFYQWp1aUFZL09XWVAzbFVQVmRxWmZoS1BlUDlpWkxoZ1Q4WHI5MFZBMWNQZU04NVE5OUw4YjFXSGpLa1dNZ0RVcGVKY2tnOGxZWEtDaE5zL3ZoMnFWWUc2dlpvTjJjb0g0amxXOEEzT3pSdWZZWlRyMjYvM040M1gzQ0lTU3RpYUdYYmhJRU5WRmtJTTl3RDVrc3ZYdlFwSzlpK0tuanByVEQrL0hnYUwvMUtSUVl2WnphLzJORzVBTkcxMWRNelZIaURYVzlaSjBFdjFXRmhET3NOZ3dlQjJWTmR6c3AxUmNIcGpwRG01V3pTRGJ2TEdNZTQ1L2FYNHhvWUQ1dnFDK2l3VlFBPT0iLCJtYWMiOiIzN2JkOTQ5OGVkMjZmMGUxMGM0NmNhZjNjYjU3ZjlhYmQ0NjljN2YzZjhiMzI1MjQzYzM1MzEwNjZiOTExMWNjIiwidGFnIjoiIn0=', '2026-12-24 07:07:19', '2026-12-24 07:07:19'),
+(11, 1, 'idem-1798115847-cb3bcf', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 200, 'eyJpdiI6InpsdHRRdzBRNGh4am1xUXF0UjlVTXc9PSIsInZhbHVlIjoiUk5Sa3FCSVBWNVRTMVhnajk5VldPa09hV1UxYXE0Z0huQksvcDRnR2E0UzRkUWt6bVovSmpzQk1HWkNaUmtod3pVMThWN2s5dms3ZUhvQXN3U1lFL0FLRi9HTGVCSkd0V2t6K1pDMGJmZWtLMldsdWxkZHlpUk40a3J2UTM5c3YvTUYwclgwUVRvZVROdjRnZk0wQ29aNFB5eFk1TXprajVJbUUzaXliNGI1TVl5dmJsNGRkdHBPN2d1MU1kVjB6V2RyTDY3ZE4rcXMwaCtmQUVIOHNLQnZVZ3pCV3FWdEpkYUdVWEp2OFVoNGR4ZWFab1gyQlVkYmEzWUVIYUhBZVIrSXM0NWJTM2ZvNUc1R1QxejVMZWhHNVg4THR6aFBWQks5TGROMzVUZG1vWGR2d0V4UzJQVkJqREdFbE9zNVdUTlNPY3dtbnFwcEh4ZW04T0dJazhhS2owSzRGdXFHcDZNSkVxQ0UwNURMejNJYTUreElDOTB6a2ZGT1V1TnBudmZlVWNHcVc5bklzWGltUmlNN2ZzNmIzM3crd0xxR2grZTNTU0FOMXdPV3JEME45Z0xkNGZydnVkbnNqQjZSa0VLLy9XR1FwOHRDUysvSjVlaHRkSHFlc0lDemZtL3ExcmZTOWVmRkE3bWk5aE9wWWticEFuVGY4NkVRUmJxUTEiLCJtYWMiOiIzNzY1ZTA3YWMzYjZjMGU1NDNkM2VlZTFjODRkMjljZGYxNmI5ZTYwOTU5ZGVmYTRhOGI2ZTJlYTQxZDhmNjIxIiwidGFnIjoiIn0=', '2026-12-24 07:07:27', '2026-12-24 07:07:27'),
+(12, 9, 'idem-1798441434-2ce55f', '21f3557ada99ecc48322c73962ca1d7fd8ac4d57be50b3e13d05f28d0069cde9', 201, 'eyJpdiI6IjR4dXVGUi92S3g2NHplV2V2RXlXTkE9PSIsInZhbHVlIjoiWGJIWFczRG0yc1BLcXltM29EejRCOXJ2V1FvMkdpTHBuQXBtVVVXdXVJQ0ZGeDNrUDV0QjEvVEFCZHVEbG00WmJuNEN5TWp0VWlBbDkrV3NoNmJXcVpKZGFVQXU4eUFnTzEvbm9LM1MxZmI0QVJjVUNsN0tmaC9TQWg5UDVENGl4cW44M0JZdkc5T3JUY3BIU2xkbXdOelFXaldjNnU1eFZVTUFHa0FTcDk3aysrNi9mVVkyeHJETHBLWEdmc0RZRkRHTW5TR1BKVnFEVDBEOW1hVXBlRU5CNnB4OUpVcjlQS3dLZHZsQy9iWVJiMVNNcXRPS2VYTXV1VXBtWm43V3BkZ1Nmdm9jdmhCUE1hcTJnYUJLUGFJNEx2b1ZLNjl3V3drczdZSU81N0RkY2haQ01VL3d4YU5JekpWZ0htZ3JGWUNuVjdCcnFCWENyRHpjeVRiTnZqcEhNQ29XSXg5TGtGN3BKdGlTU0FhSHF4S3Z3M1FuVkZjeEZzR2RMYVFCVFl2UnN6ZXdRakN6dTZxZUZlY2JBUFcwaGw5blJZRDM5eEd4cHRmOGIyaEIwejZuQnFPSXZwR0FjZlJSTUJFa3lPNncyWGlVSEFRTEtIQ1ZOVldWNGJMbXZISTdNdTZKam9NakhBWDA0NW5iMXdCMzRwaEw3ck9odU1rL1RVcU1DdkIvM0lpOWR5S3Y2eFBqbU5TakFnPT0iLCJtYWMiOiJmOWNjY2NiYWY5ZjhiYTA1ZWYxYzA5MzkxZDk4YTNlNGVlODU1Y2QzNGRhNDYzMzEzMWRlMzdiZTczYTRlZjRmIiwidGFnIjoiIn0=', '2026-12-28 01:33:55', '2026-12-28 01:33:55'),
+(13, 12, 'idem-1798613396-d24cf8', 'fc69a2945769b38a656264224e4f6bd87798efefba1ec22ed0c6994010a7addf', 201, '{\"payment_id\":\"c1be2a11-c2bf-4fef-85e9-3066388e9a58\",\"pos_transaction_id\":\"POS-L3-1798613396\",\"status\":\"succeeded\",\"payment_method\":\"token\",\"is_level3\":true,\"invoice_number\":\"INV-20481\",\"purchase_order\":\"PO-1005\",\"amount_minor\":12550,\"captured_amount_minor\":12550,\"refunded_amount_minor\":0,\"currency\":\"USD\",\"provider\":\"selective_pay\",\"failure_code\":null,\"failure_message\":null,\"created_at\":\"2026-12-30T06:49:58+00:00\",\"processed_at\":\"2026-12-30T06:49:58+00:00\"}', '2026-12-30 01:19:58', '2026-12-30 01:19:58'),
+(14, 12, 'idem-1798624075-56a552', '7d89ef31edc87283bf0c4effb791aca962e29266398c7b4051fd85ef6985e19c', 201, '{\"payment_id\":\"URN2026123000008\",\"pos_transaction_id\":\"POS-L3-1798624076\",\"status\":\"succeeded\",\"payment_method\":\"token\",\"is_level3\":true,\"invoice_number\":\"INV-20481\",\"purchase_order\":\"PO-1005\",\"amount_minor\":12550,\"captured_amount_minor\":12550,\"refunded_amount_minor\":0,\"currency\":\"USD\",\"provider\":\"selective_pay\",\"failure_code\":null,\"failure_message\":null,\"created_at\":\"2026-12-30T09:47:56+00:00\",\"processed_at\":\"2026-12-30T09:47:56+00:00\"}', '2026-12-30 04:17:56', '2026-12-30 04:17:56');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `jobs`
+--
+
+CREATE TABLE `jobs` (
+  `id` bigint UNSIGNED NOT NULL,
+  `queue` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attempts` tinyint UNSIGNED NOT NULL,
+  `reserved_at` int UNSIGNED DEFAULT NULL,
+  `available_at` int UNSIGNED NOT NULL,
+  `created_at` int UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `job_batches`
+--
+
+CREATE TABLE `job_batches` (
+  `id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total_jobs` int NOT NULL,
+  `pending_jobs` int NOT NULL,
+  `failed_jobs` int NOT NULL,
+  `failed_job_ids` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `options` mediumtext COLLATE utf8mb4_unicode_ci,
+  `cancelled_at` int DEFAULT NULL,
+  `created_at` int NOT NULL,
+  `finished_at` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `merchants`
+--
+
+CREATE TABLE `merchants` (
+  `id` bigint UNSIGNED NOT NULL,
+  `partner_id` bigint UNSIGNED NOT NULL,
+  `public_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `valor_appid` text COLLATE utf8mb4_unicode_ci,
+  `valor_appkey` text COLLATE utf8mb4_unicode_ci,
+  `valor_epi` text COLLATE utf8mb4_unicode_ci,
+  `valor_channel_id` text COLLATE utf8mb4_unicode_ci,
+  `gateway_status` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending_keys',
+  `surcharge_indicator` varchar(1) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
+  `configured_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `merchants`
+--
+
+INSERT INTO `merchants` (`id`, `partner_id`, `public_uuid`, `name`, `valor_appid`, `valor_appkey`, `valor_epi`, `valor_channel_id`, `gateway_status`, `surcharge_indicator`, `configured_at`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 1, '11111111-1111-4111-8111-111111111111', 'Client Demo Store', NULL, NULL, 'eyJpdiI6IlJEckVBK3JtdEZ1WUprUjBaRGRDZFE9PSIsInZhbHVlIjoiTGlLUVJMbWMwRkRVR2NBY0tXcjBQdz09IiwibWFjIjoiZDhhMTMxZmExNzljYjY2ZjhmNjY5NTg0YjE0YzJjZjI0YzU4ZGQyY2NlZjg3ZjA1Mjk3MjA0NGY5Y2EwMzI3MyIsInRhZyI6IiJ9', NULL, 'pending_keys', '0', NULL, '2026-12-24 05:39:13', '2026-12-29 07:42:10', '2026-12-29 07:42:10'),
+(8, 9, '9ce7897f-9736-4a68-a9dd-a56fdd9b6a4c', 'Acme Downtown Branch New', NULL, NULL, NULL, NULL, 'pending_keys', '0', NULL, '2026-12-28 01:24:02', '2026-12-28 01:24:02', NULL),
+(9, 10, '9b7ca76e-2a43-4bc3-a934-4593cb5270b5', 'Shivendra Spa Center', 'eyJpdiI6ImUybXY3eGFYdUVXT21kSU00V1hxVGc9PSIsInZhbHVlIjoiSlY5TlV3UTVYUmo3U0I1QUdOL1AzVWZtZ2ExclQ1TnZrQmFJSDBZN05BVT0iLCJtYWMiOiJkMjc3ZTQwNzQ5YWI5NWMxYjFmMTk2ODM4NTIxNzk1ZmQ3N2JkMjdmMGQxMTU0NjhkMDVmNmFkNzJmOGQ0Njc1IiwidGFnIjoiIn0=', 'eyJpdiI6IkVtRGtoYndJOTNmMEczMWxVOFp0c2c9PSIsInZhbHVlIjoieGl2S2x3WGVCYU5SLzZCb0NiOS9CVWZoN3FXNW1uN2REOVRkM042ZVBKVT0iLCJtYWMiOiIyMzM2NWFlZTY1NGZhOWFiMTJkYWNlYmEzNWRjNDE1NDQzNWYyNzE2NTBjNjIyNzdhODA3ZmU2MGY0MTY1YmNkIiwidGFnIjoiIn0=', '9876543210', NULL, 'pending_keys', '0', NULL, '2026-12-28 04:55:09', '2026-12-28 04:58:39', NULL),
+(10, 11, '80869b64-1567-4ec9-9db5-8cdffbc16774', 'Star Tire Main', NULL, NULL, NULL, NULL, 'pending_keys', '0', NULL, '2026-12-29 00:24:40', '2026-12-29 00:24:40', NULL),
+(11, 12, '200bf4ad-aa59-4fd8-915f-c16830f54eeb', 'Star Tire Main Updated', 'eyJpdiI6IklueWZoWVBlVEdVdnN0eG9xbVlXL2c9PSIsInZhbHVlIjoiN3FYSmo2Q0JMNGxvV1lGdkV3R29EVnlueGVUL2w0SzNkdWNOaXlIaHNKbz0iLCJtYWMiOiIxOGNmOGMyODZjOTE5ZjFiYjQ1NmI1MTNjOWIxYWMxN2EyZWIzMDk2MmQ4YjIwOWI2YTE5MjJlMjFjNTkxZmVkIiwidGFnIjoiIn0=', 'eyJpdiI6ImkxVnNFdjQ4cjBsMmNIdTk5ZVJCclE9PSIsInZhbHVlIjoibmF1RlBBekNlT2lIaVhWejd3Ums4NDJZaWc4dFlVb1RVbjJFbnJ6eWIxRT0iLCJtYWMiOiIxYjYyZmYwMDMyNGQ0NmZlYmIzNWIxMWJkZjIzMTVlZTViYmZkNmEzYTI4YTIyMjNiZmViY2ZhODA5NDQ0YTA0IiwidGFnIjoiIn0=', '5623568965', NULL, 'pending_keys', '0', NULL, '2026-12-29 01:49:11', '2026-12-29 06:35:17', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+
+CREATE TABLE `migrations` (
+  `id` int UNSIGNED NOT NULL,
+  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `batch` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `migrations`
+--
+
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
+(1, '0001_01_01_000000_create_users_table', 1),
+(2, '0001_01_01_000001_create_cache_table', 1),
+(3, '0001_01_01_000002_create_jobs_table', 1),
+(4, '2026_12_24_105606_create_personal_access_tokens_table', 2),
+(5, '2026_12_24_105844_create_partners_table', 3),
+(6, '2026_12_24_105845_create_merchants_table', 3),
+(7, '2026_12_24_105845_create_payments_table', 3),
+(8, '2026_12_24_105847_create_idempotency_keys_table', 3),
+(9, '2026_12_24_122351_add_lifecycle_columns_to_payments_table', 4),
+(11, '2026_12_25_110352_add_gateway_status_to_merchants_table', 5),
+(12, '2026_12_25_112540_add_registration_fields_to_partners_table', 6),
+(13, '2026_12_28_100937_add_encryption_and_email_hash_to_tables', 7),
+(14, '2026_12_29_052305_add_partner_id_to_users_table', 8),
+(15, '2026_12_29_125546_add_soft_deletes_to_merchants_table', 9),
+(17, '2026_12_29_132514_add_soft_deletes_to_users_table', 10),
+(18, '2026_12_30_064036_add_level3_columns_to_payments_table', 11);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `partners`
+--
+
+CREATE TABLE `partners` (
+  `id` bigint UNSIGNED NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` text COLLATE utf8mb4_unicode_ci,
+  `email_hash` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` text COLLATE utf8mb4_unicode_ci,
+  `webhook_url` text COLLATE utf8mb4_unicode_ci,
+  `key_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `hmac_secret` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `webhook_secret` text COLLATE utf8mb4_unicode_ci,
+  `scopes` json DEFAULT NULL,
+  `allowed_ips` text COLLATE utf8mb4_unicode_ci,
+  `is_active` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `partners`
+--
+
+INSERT INTO `partners` (`id`, `name`, `email`, `email_hash`, `phone`, `webhook_url`, `key_id`, `hmac_secret`, `webhook_secret`, `scopes`, `allowed_ips`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Test Client App', NULL, NULL, NULL, 'eyJpdiI6IkpqcXJNWXBxTDJmU2hqZkdQaThOT0E9PSIsInZhbHVlIjoiU20vVkRqcmNlNUdGdGtRaEFhTmVON1ZSKzZFL3RSZEVoOVlsbS8xeEFKWG5kZVE5b2xLSE5XOWovU2FhR0ZWeiIsIm1hYyI6IjQwZjI4NTRkNmNjZjQ0Mzg0MDRhNmNlZWU2Y2QxOWJmMTRlYzQxY2Q2ODgxNTNiMzJiYWM2MDkzZTY0YTA2NmYiLCJ0YWciOiIifQ==', 'spk_test_001', 'eyJpdiI6IncrbFZDeE4xV3EvOFhjK2FtZmkycGc9PSIsInZhbHVlIjoiVFZ3Mkp3and3M2YzZHFCWC9jMWl5eGsyTW9rU0ozKzZCaGliSVl1NVlPTT0iLCJtYWMiOiI1M2E0MTc2ODI1NDgxY2YzODYzYzliZDk5ZWI2Mjk1NzE0ZmI1ZDEwMmIzMTA3OWZiYzFiZGE3N2Q2Yjg0ZWI1IiwidGFnIjoiIn0=', NULL, '[\"payments:create\", \"payments:authorize\", \"payments:read\", \"payments:capture\", \"payments:void\", \"payments:refund\"]', 'eyJpdiI6IlpLWkZaU1ZhMm5NMWljNkZlRnFRSnc9PSIsInZhbHVlIjoiSlFVVW9UU0lDVXZ5T1BrcXNvSmtjT3FkTnN6UDlobm5KQ2FpaW4xRUx5QT0iLCJtYWMiOiI0MzhkNDBhMmQyYzhhYWQyNjc5MTgwZWMxNDViOTI3YmJlNDM3YWM5M2M4NTI1Nzk5ODViODc0YjU3MmVlZDgxIiwidGFnIjoiIn0=', 0, '2026-12-24 05:39:13', '2026-12-29 07:58:56'),
+(9, 'Acme Auto Care Updated', 'eyJpdiI6IkxxdW5QdVk1NExGeEFQdTNwVjdnNFE9PSIsInZhbHVlIjoiU0MvWnNyY2xUWEFram82TUFMaWdVR3JJNm1yMzFxVjJ4Qmo3bjJlVGZFaz0iLCJtYWMiOiJmYzgxNGIzZTNhNDc0ZjJjNzJhZTAwNDFkNTRlZGYzZGQ2ZTMwYTBkMmUyMWZlMjM0YzI1MTc3Y2RlOWZiNWVkIiwidGFnIjoiIn0=', 'f394ccb33596ef57bd07ed4df9e90f2ac749f92800b20ac0ade4d8286a41501e', 'eyJpdiI6Ild4dEE2dWp0WnZCdERnUWF4ODVpaEE9PSIsInZhbHVlIjoicGVOdXlsdytnUXd2VjBZQjd0dUszdz09IiwibWFjIjoiY2JhNTQ4Yzg0NjU5ZmYyODAyNmUxMmM1ZmI3MTM4ZjI2MDljZWM2MTgyNGFmNDJlMTg1OTUwNTRhYmU0OWIwOSIsInRhZyI6IiJ9', 'eyJpdiI6Ii9HbS92TUJqcmVXUFJ4b1pnR3pDYVE9PSIsInZhbHVlIjoiY2dNb3Bhd0djZDAwT3Aza2tlRVZIUlRLUGhQK2kxSTVsSUxyWC94UE9SOU1DMGx3b1NWSnowa2NXU0x2UmZHMCIsIm1hYyI6IjE5ZDJlMDlhYmUxYzA4YjljMGI5YWVlNTI0NzEwMzRjZDBjOGQwZjRmMDAwOGMwYTMwODg5YzZjMzVmOTJmYTMiLCJ0YWciOiIifQ==', 'spk_j0mwpfxm2eyjem5dlujn', 'eyJpdiI6IlY3aVdKM3QxTlF3a0JmL3RaNGl3V0E9PSIsInZhbHVlIjoib1QzY3IxRDh0R3lBSmR0OExyOXFKRml1akVZR1l6NVRWdnJkbDJwU0cveDhGMVpoOXBmQ3pVSUIrTDZSS1ZnWUprVG1MRHhkb3docUZjdHRPbE1CZHc9PSIsIm1hYyI6ImU5MzU4ZWViZTYyMWE1OTJlNzdlNzVhOTJhY2JjYzMyOGVmOTg5MjA4Zjk5NzQ0ZjVmMWI2OTg1ODg0ODYwNDEiLCJ0YWciOiIifQ==', NULL, '[\"payments:create\", \"payments:authorize\", \"payments:read\", \"payments:capture\", \"payments:void\", \"payments:refund\"]', 'eyJpdiI6IkVRRWFVbFFiQ0V6SnhvTWs4Qm93NFE9PSIsInZhbHVlIjoiSW5HOTJMU1JvL2ZPMGdCUHNMY0o4dDNrZ3RvTzd2czBGblp6akV0bGROYz0iLCJtYWMiOiJiYjI1ZGNhYzRkODNkZDY5ZDMxODlkYjc2Njk4YjUyN2ZjOTY3YTEwNjk2ZTI5NjYxMThjMzg1NzIxYzRiMTlmIiwidGFnIjoiIn0=', 1, '2026-12-28 01:24:02', '2026-12-28 04:41:26'),
+(10, 'Shivendra Spa Center', 'eyJpdiI6Ikt3YVRYb2xXbkV1OHFEQ3ViaFBDUGc9PSIsInZhbHVlIjoiaytnRlIzTFlib25VcWlIRUljUlVEcWgrdmhaSmJSU2QvMHRtaE9uOXRpYz0iLCJtYWMiOiIyM2JiNWFmMTIzNzVjMzQ2ZjI4OGU0YzhmNTQyOWM1NWQwMDk5M2Y4ZTJiODA0ZDYxM2EzZWI0NmE5ODcwZGY3IiwidGFnIjoiIn0=', NULL, 'eyJpdiI6IkVCbXZrRURpb0ZSUy92NzZjUTM3cXc9PSIsInZhbHVlIjoiOThpeWJDNGVWbEVvb1RFa0MvZENGZz09IiwibWFjIjoiNzkyMWUzYTQ3ODBiM2QxN2VlYThlMTcwY2EzNWNhMDhiNjRiODNjOWYwMWRkZWQ0OWJhM2EwNzgyZTcyNWQ4NSIsInRhZyI6IiJ9', 'eyJpdiI6IlF6SDU2dHFTNWVIdmxIdGFZL1BheWc9PSIsInZhbHVlIjoiQ1lURnZmajhhN3Q2c1g0Wk11ME9ZRWJxbkg2Wk5mWDRveFJyWHp2QUZJVFdEb3ptQ3ZVZ2piZ1k3N3djemhTUiIsIm1hYyI6IjRiZWIzZjU2YmYzYjE0MjZlNTQ5YzFhZmZiMjBlNzY0NDNkM2NiZjI4ZDhhOGRkZWZlYzZkZGU3MzgzNmVkMmEiLCJ0YWciOiIifQ==', 'spk_kgoltxid0g36xtnjyvtt', 'eyJpdiI6Imt2MllYeEl1cHM0aFpnS0cvZ1VIaVE9PSIsInZhbHVlIjoiUEV5UE5vRm5WejVHSldUZXRNYVlvZWhWaEJRR25RaVBMcE9wYno4aTFNa2RocWo1bjZWTzJ5N2hrbjBJamFuZmlXS0xjMkh6RmIwU2RFalRJY3kwSXc9PSIsIm1hYyI6ImRkNWRiNjM0N2RiYTE1ZTI4YWE4ZmMyYjJhMDFiOWNkZDdkNDBmYzljOGE0OTY3MWM5ODgyMWI2NzIyMGM1OGMiLCJ0YWciOiIifQ==', NULL, '[\"payments:create\", \"payments:authorize\", \"payments:read\", \"payments:capture\", \"payments:void\", \"payments:refund\"]', 'eyJpdiI6Ikowd2Y4SXRQVlVnL2YrWlFrSmxWS0E9PSIsInZhbHVlIjoiZ0gxLytPdElXNzdrRjdJOHdrMitJZE1GNXdFUGFJaWJlUlNhWVY5bFkwaz0iLCJtYWMiOiI2NzJmNDEzY2YzZDc0ODg5MGQyMTU1YTI0YzI3ZjM0NzNlOGJmMTlhOThkOGJiODc4YjQ0OGI5NzdhYmY2ZTFjIiwidGFnIjoiIn0=', 1, '2026-12-28 04:55:09', '2026-12-28 04:55:09'),
+(11, 'Star Tire Hub', 'eyJpdiI6IkpXd2gwNkJyaVhKK2RKRDg3b3lWT2c9PSIsInZhbHVlIjoiM0hzWlo3aEpJZGsrTUtGcGt2OFRGRHZOd1lOY0pGSVJzSnJBd3llRmJwaz0iLCJtYWMiOiIxODE5ODhkNmIzOWQwNTRmNDI0Y2YyMTM4Y2Y0NzNlMzZlNzRkYWU1ZDkyNzFmOGM4Yzg3ODQ5NWJhNDg3YjgyIiwidGFnIjoiIn0=', '74384a12d391be6b06fd0221eb57c52e21a32d01dec9ca62fe516f041fcf9d72', 'eyJpdiI6IjdTcXVKN2E5eEJuWHpsRGZBZW1Zb3c9PSIsInZhbHVlIjoiZDZPOWM0T0crTTFwN1NnVURzN3pNUT09IiwibWFjIjoiOTdmNTM4Yzg5MmFmZWMyYjIyMzc4MzRlMzk4OWEwNDVkN2FkYjU2MmY4MTc5MDk5NWQ3MjU4YWUxOTkyYTYwNCIsInRhZyI6IiJ9', 'eyJpdiI6Ik9xeGZid2Y0S2IzZDZQRldIZFNpeUE9PSIsInZhbHVlIjoieHNxZmlRa3daNFRVejkxaDNBT1JNd21waUFqUkVJcVhNNjhCU2xIdDExST0iLCJtYWMiOiI5MGUwZWUyOThlOTJmYmRmZGMzOTM3ZmJmMjI2MzFkZjZhNTAwZDllNDkzZDkxZjQxMTgyYmMxZTBkOGE3YTJiIiwidGFnIjoiIn0=', 'spk_orarvwgzfhykqvlqxlts', 'eyJpdiI6IjQvQjJCNW5VWkdsWEtZbHNrdnlPeXc9PSIsInZhbHVlIjoiRW16dDI5UmRwOXV2dnR0VnlKSDViblVBVGUzd1VucU9kZ2crc3ZrYXZMMVBRaXhTUC9zcjZsOUFkRUwzandBeHlsVUlleG5DWmlTWnlQNVc5K3h4Q0E9PSIsIm1hYyI6IjAyZDc3NDhhOTNiNzI5ZmE0MDMyZTVhNmY2NGY4NWEyYjQ2MGJlMjg5YTVlYWJmY2FhMWFjMWIwNGQ1M2JlOGEiLCJ0YWciOiIifQ==', NULL, '[\"payments:create\", \"payments:authorize\", \"payments:read\", \"payments:capture\", \"payments:void\", \"payments:refund\"]', 'eyJpdiI6IjkxNmljUFJ5WDQ1RVYwTzdNS1pzYlE9PSIsInZhbHVlIjoianJNd3BPTmtDb09MSkUwVm1ZUlVlN3hqNjN6bEJkL3ZLQjVPNC83b2VGdz0iLCJtYWMiOiI1YmRlZDdhNWQzYzQ2NWZiN2RiNWFhOWMwMjliOTk4NjE3YzIwYTkxZDFhMWVmNTc0NmQxYmQ3MGMxYTQ0NzliIiwidGFnIjoiIn0=', 1, '2026-12-29 00:24:39', '2026-12-29 00:24:39'),
+(12, 'Star Tire Hub Updated', 'eyJpdiI6IklRTVlWYkU0RFlXMVRyS2lEdGtSZmc9PSIsInZhbHVlIjoiSmJDcVV3VXlPWFJRSW9SU2laRzlaazR6Y3VpM1RzMCtYSCs1MVF3eFNhUT0iLCJtYWMiOiI2MTQyZDBlYTg2Yjk3OTVkNjJmZTU3NjdkMGNhNDAxOGQ5MDIzM2ZkNGIwMmZjODEzNzllNDBhNjA2MjljNWEwIiwidGFnIjoiIn0=', '1e9bc6881737a124fb7a3afae371a3b4440a96ad5a2d14d857dca60e9ffcfc63', 'eyJpdiI6IldDaVFGbVJtM3l2NzNSaGJNQmNxYUE9PSIsInZhbHVlIjoid0RucndmbGpveVNrcWg1dGFtanhRZz09IiwibWFjIjoiMTJlOWUyZTQyZTc1MjFiOWQ1YmZjNTljZjM4ZWEyMDlhMGFlNTJmZmVmMjNlYTdiZmMxMjk1ZmYwMGNmOWJlMSIsInRhZyI6IiJ9', 'eyJpdiI6IkdhNU9KeS9sYkt3OHlSTW9WajZaL1E9PSIsInZhbHVlIjoiazZ1TnBhYzdweVhIeUwvMnB5eStSZ1ZyN2lqd3NncXQ1eVhYTS9NU29sTT0iLCJtYWMiOiI5OTAzZjhkN2U5YTE1MTE3Zjg2MzhmMmM3MTEwNjc1YTZiMmUxYTk2NWZjNDVhYjM4NDk2MWJlOTUxNmVlODQwIiwidGFnIjoiIn0=', 'spk_dfkj1pyphtmdzdkqw2pm', 'eyJpdiI6IkVCUjdnVjdWZkVsZ01Dc2kxaXc3THc9PSIsInZhbHVlIjoiYkdwY3JXRGNyUVpRUXBIaERwdFp4bXVIOGZkcWZZZzJVbGQrek1RMGg2cGRqR2R6SVh6cmxBWHdqbXRiN2xON1A0RWIrdS9SRit0a2ljYS9NRnJ1M1E9PSIsIm1hYyI6ImQyNzhlODI3MzlkZTQ3Njg3NDk1ZTY1NDAwN2IzOGUxNTJlNTI3ZGY3YTY4MjhmYTQ4NmE0MTdkYjE4ZGU4NDkiLCJ0YWciOiIifQ==', NULL, '[\"payments:create\", \"payments:authorize\", \"payments:read\", \"payments:capture\", \"payments:void\", \"payments:refund\"]', 'eyJpdiI6IldtTWs0MGZYMUlCTGE5blVrak9kS0E9PSIsInZhbHVlIjoiRGpXOVA5MHRncFlvUVdMbDNMVlNZTWlJa3UyL3V6eE96U1hNV3NJa2pjWT0iLCJtYWMiOiIzOTUxODcxYmViYmE3NTQwZjE1YzZjODkxZjU5YjdjMmU0OGVmNjYwMTc3M2Y4YzdkN2M3MmRiYjNiNmM1OTQyIiwidGFnIjoiIn0=', 1, '2026-12-29 01:49:10', '2026-12-29 01:49:10');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_reset_tokens`
+--
+
+CREATE TABLE `password_reset_tokens` (
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payments`
+--
+
+CREATE TABLE `payments` (
+  `id` bigint UNSIGNED NOT NULL,
+  `public_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `partner_id` bigint UNSIGNED NOT NULL,
+  `merchant_id` bigint UNSIGNED NOT NULL,
+  `pos_transaction_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `amount_minor` bigint UNSIGNED NOT NULL,
+  `captured_amount_minor` bigint UNSIGNED NOT NULL DEFAULT '0',
+  `refunded_amount_minor` bigint UNSIGNED NOT NULL DEFAULT '0',
+  `currency` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'USD',
+  `payment_method` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'token',
+  `is_level3` tinyint(1) NOT NULL DEFAULT '0',
+  `invoice_number` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `purchase_order` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `invoice_payload` longtext COLLATE utf8mb4_unicode_ci,
+  `metadata` longtext COLLATE utf8mb4_unicode_ci,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'processing',
+  `valor_txn_id` text COLLATE utf8mb4_unicode_ci,
+  `failure_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `failure_message` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `processed_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `payments`
+--
+
+INSERT INTO `payments` (`id`, `public_uuid`, `partner_id`, `merchant_id`, `pos_transaction_id`, `amount_minor`, `captured_amount_minor`, `refunded_amount_minor`, `currency`, `payment_method`, `is_level3`, `invoice_number`, `purchase_order`, `invoice_payload`, `metadata`, `status`, `valor_txn_id`, `failure_code`, `failure_message`, `processed_at`, `created_at`, `updated_at`) VALUES
+(8, 'URN2026123000008', 12, 11, 'POS-L3-1798624076', 12550, 12550, 0, 'USD', 'token', 1, 'INV-20481', 'PO-1005', 'eyJpdiI6IkVLMkJDcnMyN0ZxbWRFenBYeFB0VFE9PSIsInZhbHVlIjoiMmJyb2NWbDhKVTBFaHRNSm1KNDliREhxK0tUVXdqazBNMG1XVnFnOU1nSXBzbUdLV1Vhd040NjI0azJPUm1ZSWhPR1NiNld0Ky9Wazd1cUllWVhCS2hIc1V1RzJiM3JYY241cWtoZGpjdHQ1Q0RrbTJ4YWFpd3VMb09VcVNnSE5NSmkwUm84SFFTMFJjT2FFdlZoN1QxRjFabXBhNEY1VEpFUUppbFZCdTRERHVyNE1BZCtRSjJ5bzNIcE5GdXZhbjhQQ1VIYm9uMVlFRUtIaTQ3NU9IeGk0S2lYajRqZG1hVTdKMzAybDBWeExSZjZKVVpTZmNnSmRVandtbGR0UTRDVG15clRLNkJYRWhFb1U4RDJQSFhxZWw1WkJJTTh0WFZXcnVUNWQyMWs2RGFJTGNpMXhKYzN2Mm9iT0tpQmV0bmRLNDIzNUxmM0xZek1PS0MyUGc3ZmJjbjhwVFdtTnV6TnVCeE8vUlVzMnhoVm1CcmlPQUx3eEUxV0pSR1NRaU1PZitOZkFEcis0WjA5YitJRnhjdWNXMjdMV0VqWTh5WFMyQkIraWVJNklockJxbjF5eFNiTmdidDJCWEtFNiIsIm1hYyI6ImVhM2VjZDE1MDcxNWJmZGM2OTBjNGY2OWIyMjg5ZWUyODA4MTk3MTQ1NmNmNTUxYjIxODFjZTMxODVlODRkMzkiLCJ0YWciOiIifQ==', 'eyJpdiI6Ik5ORU9QZ2c4RmZoTWVDdkhMbWNQTGc9PSIsInZhbHVlIjoiR1BWRGZQNHZWa296MndxNjhYd0g4RHlBZksrZkVSQmFKWk5FRVptWFJxdzdtSVpTNWRtTis0ZW9vdnNralhmVSIsIm1hYyI6IjM5YjAyNWQ0NDUzMTczZTBjYzQwMjJiM2EwYWVlOWQzMGEyN2UzMjYyZDEwMWE4YjkyM2MwZTgzMWE1YzI3ZWEiLCJ0YWciOiIifQ==', 'succeeded', 'eyJpdiI6IlJUaVdSLzdhaXBFb1R4TzNRTHo0UXc9PSIsInZhbHVlIjoiSkRnb2VuZHJzQVhXRVZHOHhUU0lRd1FDK3hNdGg1TWlDUko3dWcvU2Z5bz0iLCJtYWMiOiI3MDgzNzFmMDA5OWM1NTRhMDNlZGU2ZDk5Y2MzNDY3MmFjY2E4NTc1MjZjZThiYjhmMDNiZjhjZmYxMDFjMGZiIiwidGFnIjoiIn0=', NULL, NULL, '2026-12-30 04:17:56', '2026-12-30 04:17:56', '2026-12-30 04:17:56');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `personal_access_tokens`
+--
+
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokenable_id` bigint UNSIGNED NOT NULL,
+  `name` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `abilities` text COLLATE utf8mb4_unicode_ci,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `personal_access_tokens`
+--
+
+INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
+(1, 'App\\Models\\Partner', 1, 'client-pos-token', 'db9b754114e806a419fd28c12de832395efd6b0713cbead311d3d53a2ba08d18', '[\"payments:create\",\"payments:authorize\",\"payments:read\"]', '2026-12-24 06:43:12', NULL, '2026-12-24 05:39:14', '2026-12-24 06:43:12'),
+(2, 'App\\Models\\Partner', 1, 'client-full-token', 'f036b629996e6cbaacff69755c5019b59371dfc0076787d882b0641a198c94b2', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', '2026-12-25 04:53:12', NULL, '2026-12-24 06:56:20', '2026-12-25 04:53:12'),
+(3, 'App\\Models\\Partner', 3, 'default-api-token', '33614f97672ebb0a9cfd5b20a86c928226725b07eb4e8cc470913e4cd3982d7f', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-25 06:00:35', '2026-12-25 06:00:35'),
+(4, 'App\\Models\\Partner', 4, 'default-api-token', '827b08d5318a216fd1ab86731605a15eb5e2d03e662d8771acf5d2250c1ecabd', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-28 00:34:10', '2026-12-28 00:34:10'),
+(5, 'App\\Models\\Partner', 5, 'default-api-token', 'b65d3137871188a722ea3025ec22b34dff23a03422382f72f77bda8b555367d0', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-28 00:35:19', '2026-12-28 00:35:19'),
+(6, 'App\\Models\\Partner', 6, 'default-api-token', 'c53e523a7408889b8911d6b0cc414ea4f97648a7d1786c13da9adba0a761489c', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-28 00:35:53', '2026-12-28 00:35:53'),
+(7, 'App\\Models\\Partner', 7, 'default-api-token', '7d03d915e48dfe88fa8fe7f3715e305066b79150629cefcdb9277201f153140f', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-28 00:37:19', '2026-12-28 00:37:19'),
+(8, 'App\\Models\\Partner', 8, 'default-api-token', '549b959567be707924261281b1100286eda7837e300bf2e19812ddf27a62d69f', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-28 00:38:04', '2026-12-28 00:38:04'),
+(9, 'App\\Models\\Partner', 9, 'default-api-token', '96cb7234873c5138c911b1b82ce9ef734e38cbfeeb52c7daaa41b0637d7f9937', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', '2026-12-28 04:52:37', NULL, '2026-12-28 01:24:02', '2026-12-28 04:52:37'),
+(10, 'App\\Models\\Partner', 10, 'default-api-token', 'ef65ffde00bdd673f32275a7fd8a85f2a718fef3bca093d0f7a8ea45b6f33320', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-28 04:55:09', '2026-12-28 04:55:09'),
+(11, 'App\\Models\\Partner', 11, 'default-api-token', '6de5a6d25791d596e3449d650bccae94fabf5fde56c15735b14017ee8d9048f1', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', NULL, NULL, '2026-12-29 00:24:40', '2026-12-29 00:24:40'),
+(12, 'App\\Models\\Partner', 12, 'default-api-token', '9121d94eadc7cc4b7328d460c4cbe90c216d36d7e623b8405177bb8d22f139f2', '[\"payments:create\",\"payments:authorize\",\"payments:read\",\"payments:capture\",\"payments:void\",\"payments:refund\"]', '2026-12-30 04:17:56', NULL, '2026-12-29 01:49:11', '2026-12-30 04:17:56');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sessions`
+--
+
+CREATE TABLE `sessions` (
+  `id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` bigint UNSIGNED DEFAULT NULL,
+  `ip_address` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_agent` text COLLATE utf8mb4_unicode_ci,
+  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_activity` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sessions`
+--
+
+INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('oR7ycArWXwdVLtgkvimHfcGdz7msB6BUNtdwuhyj', 3, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoic3laQ0dCU0dFbWxsc2hOZXlUV3l5YURnR1l2Zkxzc01BZmZJdTRHbyI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJuZXciO2E6MDp7fXM6Mzoib2xkIjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NDg6Imh0dHBzOi8vcnVuZG9vLXZhbG9ycGF5LWFwaS5sb2NhbC9hZG1pbi9wYXltZW50cyI7czo1OiJyb3V0ZSI7czoyMDoiYWRtaW4ucGF5bWVudHMuaW5kZXgiO31zOjM6InVybCI7YToxOntzOjg6ImludGVuZGVkIjtzOjM5OiJodHRwczovL3J1bmRvby12YWxvcnBheS1hcGkubG9jYWwvYWRtaW4iO31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTozO3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjY0OiI3ZGRkMTM4NmM0YmMyNmMzMWNkOTZhZTY1ZTY0NGQyZTZlNzE3ZmU4OGFhNTcwZjVmMGZiYjc0NjM4ZTkzNzk3Ijt9', 1798628806);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` bigint UNSIGNED NOT NULL,
+  `partner_id` bigint UNSIGNED DEFAULT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` enum('0','1') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '1' COMMENT '1 = Active, 0 = Inactive',
+  `type` enum('0','1') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0' COMMENT '0 = user , 1 = admin,',
+  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `partner_id`, `name`, `email`, `email_verified_at`, `password`, `status`, `type`, `remember_token`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 11, 'Star Tire Hub', 'owner@startire.com', NULL, '$2y$12$4XOHQ3gOxpLrGzH/Xy3xPeREpTlL/YPzJGCaVw0xrmDGJx5B1shFi', '1', '0', NULL, '2026-12-29 00:24:39', '2026-12-29 00:24:39', NULL),
+(2, 12, 'Star Tire Hub Updated', 'owner+1@startire.com', NULL, '$2y$12$5rO860FyjB9Gu.Ona/68muFJIyGXbtL/XDerTbjkEub4VA/o/qkAO', '1', '0', NULL, '2026-12-29 01:49:11', '2026-12-29 01:49:11', NULL),
+(3, NULL, 'Admin', 'admin@selectivepay.com', NULL, '$2y$12$4XOHQ3gOxpLrGzH/Xy3xPeREpTlL/YPzJGCaVw0xrmDGJx5B1shFi', '1', '1', NULL, '2026-12-29 08:07:40', '2026-12-29 08:07:40', NULL);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `cache`
+--
+ALTER TABLE `cache`
+  ADD PRIMARY KEY (`key`),
+  ADD KEY `cache_expiration_index` (`expiration`);
+
+--
+-- Indexes for table `cache_locks`
+--
+ALTER TABLE `cache_locks`
+  ADD PRIMARY KEY (`key`),
+  ADD KEY `cache_locks_expiration_index` (`expiration`);
+
+--
+-- Indexes for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
+
+--
+-- Indexes for table `idempotency_keys`
+--
+ALTER TABLE `idempotency_keys`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `idempotency_keys_partner_id_key_unique` (`partner_id`,`key`);
+
+--
+-- Indexes for table `jobs`
+--
+ALTER TABLE `jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `jobs_queue_index` (`queue`);
+
+--
+-- Indexes for table `job_batches`
+--
+ALTER TABLE `job_batches`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `merchants`
+--
+ALTER TABLE `merchants`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `merchants_public_uuid_unique` (`public_uuid`),
+  ADD KEY `merchants_partner_id_foreign` (`partner_id`);
+
+--
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `partners`
+--
+ALTER TABLE `partners`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `partners_key_id_unique` (`key_id`),
+  ADD UNIQUE KEY `partners_email_hash_unique` (`email_hash`);
+
+--
+-- Indexes for table `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD PRIMARY KEY (`email`);
+
+--
+-- Indexes for table `payments`
+--
+ALTER TABLE `payments`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `payments_partner_id_pos_transaction_id_unique` (`partner_id`,`pos_transaction_id`),
+  ADD UNIQUE KEY `payments_public_uuid_unique` (`public_uuid`),
+  ADD KEY `payments_merchant_id_foreign` (`merchant_id`);
+
+--
+-- Indexes for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
+  ADD KEY `personal_access_tokens_expires_at_index` (`expires_at`);
+
+--
+-- Indexes for table `sessions`
+--
+ALTER TABLE `sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sessions_user_id_index` (`user_id`),
+  ADD KEY `sessions_last_activity_index` (`last_activity`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `users_email_unique` (`email`),
+  ADD KEY `users_partner_id_foreign` (`partner_id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `idempotency_keys`
+--
+ALTER TABLE `idempotency_keys`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `jobs`
+--
+ALTER TABLE `jobs`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `merchants`
+--
+ALTER TABLE `merchants`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `partners`
+--
+ALTER TABLE `partners`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `payments`
+--
+ALTER TABLE `payments`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `idempotency_keys`
+--
+ALTER TABLE `idempotency_keys`
+  ADD CONSTRAINT `idempotency_keys_partner_id_foreign` FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `merchants`
+--
+ALTER TABLE `merchants`
+  ADD CONSTRAINT `merchants_partner_id_foreign` FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `payments`
+--
+ALTER TABLE `payments`
+  ADD CONSTRAINT `payments_merchant_id_foreign` FOREIGN KEY (`merchant_id`) REFERENCES `merchants` (`id`),
+  ADD CONSTRAINT `payments_partner_id_foreign` FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`);
+
+--
+-- Constraints for table `users`
+--
+ALTER TABLE `users`
+  ADD CONSTRAINT `users_partner_id_foreign` FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`) ON DELETE SET NULL;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <link rel="icon" type="image/png" href="{{asset('assets/images/favicon.png')}}">
+  <link rel="icon" type="image/png" href="{{asset('assets/images/selective-pay-fav.png')}}">
   <title>@hasSection('page_title')@yield('page_title')@endif</title>
-  <link rel="shortcut icon" href="{{asset('assets/images/favicon.ico')}}" type="image/x-icon">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{asset('assets/images/apple-touch-icon.png')}}" />
+  <link rel="shortcut icon" href="{{asset('assets/images/selective-pay-fav.png')}}" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{asset('assets/images/selective-pay-fav.png')}}" />
   <!-- Google font-->     
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
   <!-- Required Fremwork -->

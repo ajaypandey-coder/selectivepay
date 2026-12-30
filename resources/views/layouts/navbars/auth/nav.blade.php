@@ -5,7 +5,7 @@
                 <i class="ti-menu m-l-20"></i>
             </a>
             <a href="{{ route('dashboard') }}">
-                <img class="img-fluid" src="{{ asset('assets/images/logo-admin.png') }}" alt="Logo" style="width:120px;" />
+                <img class="img-fluid" src="{{ asset('assets/images/selective-pay.png') }}" alt="Logo" style="width:120px;" />
             </a>
             <a class="mobile-options waves-effect waves-light ">
                 <i class="ti-more"></i>

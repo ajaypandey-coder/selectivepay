@@ -54,6 +54,11 @@ class VerifySelectivePaySignature
 
         $request->attributes->set('selective_pay_partner', $partner);
 
+        $headerKeyId = $request->header('X-SP-Key-Id');
+        if ($headerKeyId !== null && $headerKeyId !== '' && !hash_equals((string) $partner->key_id, (string) $headerKeyId)) {
+            return response()->json(['error' => 'invalid_partner_key_id'], 401);
+        }
+
         return $next($request);
     }
 }
