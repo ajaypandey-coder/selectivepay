@@ -318,7 +318,7 @@ class PaymentController extends Controller
 
                 return $created;
             });
-`   
+  
             $result = $mode === 'auth'
                 ? $gateway->authorize($merchant, $validated)
                 : $gateway->sale($merchant, $validated);
