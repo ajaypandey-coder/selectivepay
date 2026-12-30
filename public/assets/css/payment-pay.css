@@ -1,0 +1,455 @@
+:root {
+    --invoice-red: #e60000;
+    --invoice-red-dark: #c90000;
+    --invoice-black: #171717;
+    --invoice-text: #292929;
+    --invoice-muted: #737373;
+    --invoice-border: #e5e5e5;
+    --invoice-bg: #f5f6f8;
+    --invoice-white: #ffffff;
+}
+
+/* Page */
+.invoice-payment-page {
+    min-height: 100vh;
+    background: var(--invoice-bg);
+    padding: 30px;
+}
+
+/* Main Card */
+.invoice-payment-wrapper {
+    max-width: 1250px;
+    margin: 0 auto;
+    background: var(--invoice-white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Content */
+.invoice-payment-content {
+    padding: 30px;
+}
+
+/* Main Grid */
+.invoice-payment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.85fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* Sections */
+.invoice-section {
+    border: 1px solid var(--invoice-border);
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.invoice-section-header {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--invoice-border);
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.invoice-section-header .section-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--invoice-red);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.invoice-section-header h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--invoice-text);
+}
+
+.invoice-section-body {
+    padding: 20px;
+}
+
+/* Form */
+.invoice-payment-page .form-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+}
+
+.invoice-payment-page .form-control {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid #dcdfe4;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #333;
+    background: #fff;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+.invoice-payment-page .form-control:focus {
+    border-color: var(--invoice-red);
+    box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.08);
+    outline: none;
+}
+
+.invoice-payment-page .form-control::placeholder {
+    color: #a0a4aa;
+}
+
+.invoice-payment-page .mb-3 {
+    margin-bottom: 16px !important;
+}
+
+.error-text {
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Shipping */
+.shipping-section {
+    margin-bottom: 22px;
+}
+
+/* Items Table */
+.invoice-items-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--invoice-border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.invoice-items-table thead th {
+    padding: 11px 12px;
+    background: #f7f7f7;
+    color: #444;
+    border-bottom: 1px solid var(--invoice-border);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.invoice-items-table tbody td {
+    padding: 7px;
+    border-bottom: 1px solid #eeeeee;
+    vertical-align: middle;
+}
+
+.invoice-items-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.invoice-items-table .form-control {
+    min-height: 37px;
+    padding: 7px 9px;
+    background: #f8f9fa;
+    font-size: 11px;
+}
+
+/* Right Side */
+.invoice-right-column {
+    position: sticky;
+    top: 20px;
+}
+
+/* Summary */
+.invoice-summary {
+    border: 1px solid var(--invoice-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.invoice-summary-header {
+    background: var(--invoice-black);
+    color: #fff;
+    padding: 15px 18px;
+}
+
+.invoice-summary-header h4 {
+    margin: 0;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.invoice-summary-body {
+    padding: 18px;
+    background: #fff;
+}
+
+.summary-invoice-number {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.summary-invoice-number span:first-child {
+    color: var(--invoice-muted);
+    font-size: 12px;
+}
+
+.summary-invoice-number span:last-child {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--invoice-text);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 0;
+    font-size: 13px;
+}
+
+.summary-row span:first-child {
+    color: var(--invoice-muted);
+}
+
+.summary-row span:last-child {
+    color: var(--invoice-text);
+    font-weight: 500;
+}
+
+.summary-total {
+    margin-top: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.summary-total span:first-child {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--invoice-text);
+}
+
+.summary-total span:last-child {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--invoice-red);
+}
+
+/* Card Payment */
+.payment-section {
+    border: 1px solid var(--invoice-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.payment-section-header {
+    padding: 15px 18px;
+    background: #fafafa;
+    border-bottom: 1px solid var(--invoice-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.payment-section-header h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--invoice-text);
+}
+
+.secure-badge {
+    font-size: 10px;
+    color: #5c636a;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.payment-section-body {
+    padding: 20px;
+}
+
+/* Hosted Card Fields */
+#ccnumber,
+#ccexp,
+#cvv {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #dcdfe4;
+    border-radius: 6px;
+    background: #fff;
+}
+
+#ccnumber:focus-within,
+#ccexp:focus-within,
+#cvv:focus-within {
+    border-color: var(--invoice-red);
+    box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.08);
+}
+
+/* Card Number */
+.card-number-wrapper {
+    position: relative;
+}
+
+.card-number-wrapper .dots-img {
+    position: relative;
+}
+
+.card-number-wrapper img {
+    display: none;
+}
+
+/* Payment Logos */
+.payment-logo {
+    display: flex;
+    align-items: flex-end;
+}
+
+.payment-logo img {
+    width: 100%;
+    height: 21px;
+    object-fit: contain;
+    object-position: right center;
+}
+
+
+
+/* Secure Text */
+.payment-secure {
+    text-align: center;
+    margin-top: 12px;
+    color: #777;
+    font-size: 10px;
+}
+
+/* Hidden */
+.shipping-hidden {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .invoice-payment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-right-column {
+        position: static;
+    }
+}
+
+@media (max-width: 767px) {
+    .invoice-payment-page {
+        padding: 10px;
+    }
+
+    .invoice-payment-content {
+        padding: 15px;
+    }
+
+    .invoice-payment-header {
+        padding: 16px;
+    }
+
+    .invoice-payment-header-left h3 {
+        font-size: 18px;
+    }
+
+    .invoice-payment-header-right strong {
+        font-size: 12px;
+    }
+
+    .invoice-section-body,
+    .payment-section-body,
+    .invoice-summary-body {
+        padding: 15px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .invoice-items-table {
+        min-width: 650px;
+    }
+}
+
+@media (max-width: 575px) {
+    .invoice-payment-header {
+        display: block;
+    }
+
+    .invoice-payment-header-right {
+        text-align: left;
+        margin-top: 5px;
+    }
+
+    .invoice-payment-header-left h3 {
+        font-size: 17px;
+    }
+}
+
+
+.form-control:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+    outline: none;
+}
+
+.ccnumber input {
+    border: 0px !important;
+}
+
+#ccexp input {
+    border: 0px !important;
+}
+
+#cvv input {
+    border: 0px !important;
+}
+
+#ccnumber,
+#ccexp,
+#cvv {
+    min-height: 50px;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.error {
+    font-size: 11px;
+    color: #dc3545;
+    margin-top: 4px;
+}
+
+.dots-img img {
+    max-width: 35px;
+    position: absolute;
+    right: 25px;
+    top: 29px;
+}

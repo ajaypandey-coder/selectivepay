@@ -1,0 +1,506 @@
+:root {
+    --red: #e60000;
+    --black: #000000;
+    --white: #ffffff;
+    --light: #f7f7f7;
+    --border: #e5e5e5;
+    --muted: #777777;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 10% 10%, rgba(230, 0, 0, 0.08), transparent 28%), linear-gradient(135deg, #000000 0%, #111111 45%, #e60000 180%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+
+/* =========================
+           LOGIN CARD
+        ========================== */
+
+.portal-wrapper {
+    width: 100%;
+    max-width: 980px;
+}
+
+.portal-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.30), 0 8px 25px rgba(0, 0, 0, 0.12);
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    min-height: 540px;
+}
+
+
+/* =========================
+           LEFT SIDE
+        ========================== */
+
+.portal-content {
+    padding: 65px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.portal-title {
+    margin: 0;
+    color: var(--black);
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.portal-subtitle {
+    margin-top: 12px;
+    margin-bottom: 32px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+           TABS
+        ========================== */
+
+.login-tabs {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.login-tabs .nav-link {
+    border: 0;
+    border-radius: 0;
+    color: #777;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    position: relative;
+}
+
+.login-tabs .nav-link:first-child {
+    padding-left: 0;
+}
+
+.login-tabs .nav-link:hover {
+    color: var(--black);
+}
+
+.login-tabs .nav-link.active {
+    color: var(--black);
+    background: transparent;
+}
+
+.login-tabs .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--red);
+    border-radius: 5px 5px 0 0;
+}
+
+
+/* =========================
+           INPUT
+        ========================== */
+
+.form-label-custom {
+    font-size: 13px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+    z-index: 2;
+}
+
+.custom-input {
+    width: 100%;
+    height: 56px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 0 18px 0 48px;
+    font-size: 15px;
+    color: var(--black);
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.custom-input::placeholder {
+    color: #aaa;
+}
+
+.custom-input:hover {
+    border-color: #bbb;
+}
+
+.custom-input:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.08);
+}
+
+.input-help {
+    margin-top: 9px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+           BUTTON
+        ========================== */
+
+.verify-btn {
+    position: relative;
+    width: 100%;
+    height: 56px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verify-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.verify-btn:hover {
+    background: #c90000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(230, 0, 0, 0.25);
+}
+
+.verify-btn:active {
+    transform: translateY(0);
+}
+
+
+/* RIGHT BRAND PANEL */
+
+.brand-panel {
+    background-image: url(../images/banner-2.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--black);
+    opacity: 0.7;
+}
+
+.brand-panel-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+.brand-logo {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+.brand-divider {
+    width: 70px;
+    height: 4px;
+    background: var(--red);
+    border-radius: 10px;
+    margin: 28px auto 18px;
+}
+
+.brand-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =========================
+           MODAL
+        ========================== */
+
+.modal-content {
+    border: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+}
+
+.otp-modal-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid #eeeeee;
+    background: #fff;
+}
+
+.otp-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--black);
+}
+
+.otp-close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #555;
+    transition: 0.2s ease;
+}
+
+.otp-close:hover {
+    background: #eeeeee;
+    color: var(--black);
+}
+
+.otp-body {
+    padding: 30px 28px 28px;
+}
+
+.otp-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(230, 0, 0, 0.08);
+    color: var(--red);
+    font-size: 25px;
+    margin: 0 auto 18px;
+}
+
+.otp-message {
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.otp-message strong {
+    color: var(--black);
+}
+
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.otp-input {
+    width: 48px;
+    height: 54px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--black);
+    transition: all 0.2s ease;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.08);
+}
+
+.otp-verify-btn {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.otp-verify-btn .btn-loader,
+.otp-verify-btn .btn-success-state {
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Success state */
+
+.otp-verify-btn.verified {
+    background: #000 !important;
+    cursor: default;
+}
+
+.otp-verify-btn.verified .btn-success-state {
+    color: #fff;
+}
+
+
+/* Prevent clicking while loading */
+
+.otp-verify-btn:disabled {
+    cursor: not-allowed;
+}
+
+.otp-verify-btn:hover {
+    background: #c90000;
+    box-shadow: 0 8px 20px rgba(230, 0, 0, 0.2);
+}
+
+.resend-wrapper {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.resend-text {
+    font-size: 12px;
+    color: #888;
+}
+
+.resend-btn {
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+}
+
+.resend-btn:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+           MOBILE
+        ========================== */
+
+@media (max-width: 800px) {
+    body {
+        padding: 20px 15px;
+    }
+    .portal-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 22px;
+    }
+    .brand-panel {
+        order: -1;
+        min-height: 190px;
+        padding: 30px;
+    }
+    .brand-panel::before {
+        width: 220px;
+        height: 220px;
+    }
+    .brand-logo {
+        max-width: 240px;
+        max-height: 100px;
+    }
+    .brand-divider,
+    .brand-description {
+        display: none;
+    }
+    .portal-content {
+        padding: 38px 28px 35px;
+    }
+    .portal-title {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portal-content {
+        padding: 30px 20px;
+    }
+    .portal-title {
+        font-size: 30px;
+    }
+    .otp-inputs {
+        gap: 6px;
+    }
+    .otp-input {
+        width: 42px;
+        height: 50px;
+    }
+    .otp-body {
+        padding: 25px 18px 22px;
+    }
+}
