@@ -24860,3 +24860,193 @@ form label {
     justify-content: space-between;
     align-items: center;
 }
+
+
+
+
+
+
+  .custom-404-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: #eff5f7;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .custom-404-card {
+        width: 100%;
+        max-width: 650px;
+        text-align: center;
+        padding: 55px 30px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 12px 45px rgba(51, 182, 81, 0.10);
+        animation: fadeUp404 0.8s ease both;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .custom-404-card::before {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(51, 182, 81, 0.07);
+        top: -90px;
+        right: -65px;
+    }
+
+    .custom-404-card::after {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: rgba(118, 119, 122, 0.06);
+        bottom: -65px;
+        left: -45px;
+    }
+
+    .error-illustration {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 15px;
+    }
+
+    .error-404-number {
+        font-size: clamp(100px, 20vw, 165px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -8px;
+        color: #33b651;
+        margin: 0;
+        animation: float404 3s ease-in-out infinite;
+        text-shadow: 0 10px 25px rgba(51, 182, 81, 0.15);
+    }
+
+    .error-404-number span {
+        color: #76777a;
+        display: inline-block;
+        animation: rotate404 5s ease-in-out infinite;
+    }
+
+    .error-404-title {
+        color: #303a40;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 15px 0 10px;
+    }
+
+    .error-404-description {
+        color: #76777a;
+        font-size: 15px;
+        line-height: 1.8;
+        max-width: 420px;
+        margin: 0 auto 28px;
+    }
+
+    .error-404-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 13px 27px;
+        background: #33b651;
+        color: #ffffff !important;
+        border: 2px solid #33b651;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .error-404-btn:hover {
+        background: #ffffff;
+        color: #33b651 !important;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(51, 182, 81, 0.20);
+    }
+
+    .error-404-btn i {
+        transition: transform 0.3s ease;
+    }
+
+    .error-404-btn:hover i {
+        transform: translateX(-4px);
+    }
+
+    .error-404-footer {
+        margin-top: 25px;
+        color: #a0a3a5;
+        font-size: 12px;
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes fadeUp404 {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float404 {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @keyframes rotate404 {
+        0%, 100% {
+            transform: rotate(0deg);
+        }
+        50% {
+            transform: rotate(12deg);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .custom-404-card {
+            padding: 45px 18px;
+        }
+
+        .error-404-number {
+            letter-spacing: -4px;
+        }
+
+        .error-404-title {
+            font-size: 23px;
+        }
+
+        .error-404-description {
+            font-size: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .custom-404-card,
+        .error-404-number,
+        .error-404-number span {
+            animation: none;
+        }
+
+        .error-404-btn,
+        .error-404-btn i {
+            transition: none;
+        }
+    }

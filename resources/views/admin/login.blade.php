@@ -4,134 +4,163 @@
 
 @section('content')
 
-<body themebg-pattern="theme0">
-  <!-- Pre-loader start -->
-  <div class="theme-loader">
-      <div class="loader-track">
-          <div class="preloader-wrapper">
-              <div class="spinner-layer spinner-blue">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-              <div class="spinner-layer spinner-red">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-            
-              <div class="spinner-layer spinner-yellow">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-            
-              <div class="spinner-layer spinner-green">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </div>
-  <!-- Pre-loader end -->
+<link rel="stylesheet" href="{{asset('assets/css/admin/login.css')}}">
+<div class="sp-login-page">
+    <!-- Main Login Card -->
+    <div class="sp-login-card">
 
-    <section class="login-block login-container">
-        <!-- Container-fluid starts -->
-        <div class=" login-left">
-            <div class="row">
-                <div class="col-sm-12">
-                    <!-- Authentication card start -->
-                    
-           
-                          <form role="form" method="POST" action="/login" class="md-float-material form-material">
-                            @csrf
-                            <div class="text-center">
-                                <img src="{{asset('assets/images/selective-pay.png')}}" alt="logo.png" style="width:220px;" >
-                            </div>
-                            <div class="auth-box card">
-                                <div class="card-block">
-                                    <div class="row m-b-20">
-                                        <div class="col-md-12">
-                                            <h3 class="text-center">{{__('Sign In')}}</h3>
-                                            <p class="text-center">{{__('Enter your credentials to access your account.')}}</p>
-                                        </div>
-                                    </div>
-                                    <div class="form-group form-primary">
-                                      <label for="email" class="m-b-5">{{ __('Email / User ID') }}</label>
-                                        <input type="text" class="form-control @error('email') form-control-danger @enderror"
-                                        name="email" id="email" placeholder="{{ __('Enter Your Email/User ID') }}">
-                                    @error('email')
-                                        <div class="input-error-box input-error">{{ $message }}</div>
-                                    @enderror
-                                        <span class="form-bar"></span>
-                        
-                                    </div>
-                                    <div class="form-group form-primary">
-                                      <label for="password" class="m-b-5">{{ __('Password') }}</label>
-                                        <input type="password" class="form-control @error('password') form-control-danger @enderror"
-                                        name="password" id="password" placeholder="{{ __('Atleast 8 characters') }}" autocomplete="false">
-                                    @error('password')
-                                        <div class="input-error-box input-error">{{ $message }}</div>
-                                    @enderror
-                                        <span class="form-bar"></span>
-                                       
-                                    </div>
-                                    <div class="row m-t-25 text-left">
-                                        <div class="col-12">
-                                            <div class="checkbox-fade fade-in-primary d-">
-                                                <label>
-                                                    <input type="checkbox" value="">
-                                                    <span class="cr"><i class="cr-icon icofont icofont-ui-check txt-primary"></i></span>
-                                                    <span class="text-inverse">{{ __('Remember me') }}</span>
-                                                </label>
-                                            </div>
-                                            <!--div class="forgot-phone text-right f-right">
-                                                <a href="#" class="text-right f-w-600"> Forgot Password?</a>
-                                            </div -->
-                                        </div>
-                                    </div>
-                                    <div class="row m-t-30">
-                                        <div class="col-md-12 text-center">
-                                            <button type="submit" class="btn-primary btn btn-md m-t-4 m-b-4  waves-effect waves-light text-center ">{{ __('Login') }}</button>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                   
-                                </div>
-                            </div>
-                        </form>
-                        <!-- end of form -->
+        <!-- Left Side -->
+        <div class="sp-login-left">
+
+            <div class="sp-left-content">
+                  <!-- Logo -->
+                <div class="sp-login-logo">
+                    <img src="{{ asset('assets/images/selective-pay.png') }}"
+                        alt="SelectivePay Logo">
                 </div>
-                <!-- end of col-sm-12 -->
-            </div>
-            <!-- end of row -->
-        </div>
-        <!-- end of container-fluid -->
-    </section>
-@endsection
 
+                <!-- Payment Security Illustration -->
+                <div class="sp-security-art">
+
+                    <div class="sp-shield">
+                        <div class="sp-shield-inner">
+                            <i class="fa fa-lock"></i>
+                        </div>
+                    </div>
+
+                    <div class="sp-payment-card">
+                        <i class="fa fa-credit-card"></i>
+                        <span>•••• •••• •••• 2026</span>
+
+                        <div class="sp-success-icon">
+                            <i class="fa fa-check"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="sp-security-note">
+                    <i class="fa fa-shield"></i>
+                    Secure and protected payment access
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="sp-login-right">
+
+            <form role="form"
+                method="POST"
+                action="/login"
+                class="md-float-material form-material">
+
+                @csrf
+
+                <div class="sp-login-heading">
+
+                    <div class="sp-user-icon">
+                        <i class="fa fa-user"></i>
+                    </div>
+
+                    <h3>{{ __('Sign In') }}</h3>
+
+                    <p>
+                        {{ __('Enter your credentials to access your account.') }}
+                    </p>
+
+                </div>
+
+                <!-- Email -->
+                <div class="sp-form-group">
+
+                    <label for="email">
+                        {{ __('Email / User ID') }}
+                    </label>
+
+                    <div class="sp-input-wrapper">
+
+                        <i class="fa fa-envelope"></i>
+
+                        <input type="text"
+                            class="form-control sp-form-control @error('email') form-control-danger @enderror"
+                            name="email"
+                            id="email"
+                            placeholder="{{ __('Enter Your Email/User ID') }}"
+                            value="{{ old('email') }}"
+                            autocomplete="username">
+
+                    </div>
+
+                    @error('email')
+                    <div class="sp-input-error">
+                        {{ $message }}
+                    </div>
+                    @enderror
+
+                </div>
+
+                <!-- Password -->
+                <div class="sp-form-group">
+
+                    <label for="password">
+                        {{ __('Password') }}
+                    </label>
+
+                    <div class="sp-input-wrapper">
+
+                        <i class="fa fa-lock"></i>
+
+                        <input type="password"
+                            class="form-control sp-form-control @error('password') form-control-danger @enderror"
+                            name="password"
+                            id="password"
+                            placeholder="{{ __('Atleast 8 characters') }}"
+                            autocomplete="current-password">
+
+                    </div>
+
+                    @error('password')
+                    <div class="sp-input-error">
+                        {{ $message }}
+                    </div>
+                    @enderror
+
+                </div>
+
+                <!-- Remember Me -->
+                <div class="sp-remember">
+
+                    <input type="checkbox"
+                        name="remember"
+                        id="remember"
+                        value="1">
+
+                    <label for="remember">
+                        {{ __('Remember me') }}
+                    </label>
+
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn sp-login-btn">
+                    <i class="fa fa-sign-in"></i>
+                    {{ __('Login') }}
+                </button>
+
+                <!-- Security Footer -->
+                <div class="sp-login-footer">
+                    <i class="fa fa-shield"></i>
+                    Your security is our priority
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@endsection

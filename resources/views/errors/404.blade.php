@@ -1,28 +1,41 @@
 @php
-    $title = 'Edit User';
+$title = '404 | Page Not Found!';
 @endphp
 @extends('layouts.app')
 @section('page_title', __($title))
 
 
 @section('content')
-    <div class="col-sm-12" >
-        <!-- Hover table card start -->
-        <div class="card">
+<div class="col-sm-12">
+    <div class="custom-404-wrapper">
+        <div class="custom-404-card">
 
-            <div class="card-block abn-card-block">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="container text-center mt-5">
-                            <h1 class="display-1">404</h1>
-                            <h3>Page Not Found</h3>
-                            <a href="{{ route('dashboard') }}" class="btn btn-primary">
-                                Back to Dashboard
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div class="error-illustration">
+                <h1 class="error-404-number">
+                    4<span>0</span>4
+                </h1>
             </div>
-            <!-- Hover table card end -->
+
+            <h2 class="error-404-title">
+                Oops! Page Not Found
+            </h2>
+
+            <p class="error-404-description">
+                The page you're looking for might have been removed,
+                had its name changed, or is temporarily unavailable.
+            </p>
+
+            <a href="{{ route('dashboard') }}" class="error-404-btn">
+                <i class="fa fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+            <div class="error-404-footer">
+                Don't worry! Let's get you back on track.
+            </div>
+
         </div>
-    @endsection
+    </div>
+</div>
+
+@endsection

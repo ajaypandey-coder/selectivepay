@@ -13,7 +13,7 @@
     
             <li class="pcoded-hasmenu {{ Request::is('admin/merchants') || Request::is('admin/merchants/*') ? 'pcoded-trigger active' : '' }}" dropdown-icon="style1" subitem-icon="style5">
                 <a href="javascript:void(0)" class="waves-effect waves-dark">
-                    <span class="pcoded-micon"><i class="ti-layout-grid2-alt"></i></span>
+                    <span class="pcoded-micon"><i class="fa fa-users" aria-hidden="true"></i></span>
                     <span class="pcoded-mtext" data-i18n="nav.basic-components.main">Merchant Mannagement</span>
                     <span class="pcoded-mcaret"></span>
                 </a>
@@ -33,8 +33,8 @@
 
              <li class="pcoded-hasmenu {{ Request::is('admin/payments') || Request::is('admin/payments/*') ? 'pcoded-trigger active' : '' }}" dropdown-icon="style1" subitem-icon="style5">
                 <a href="javascript:void(0)" class="waves-effect waves-dark">
-                    <span class="pcoded-micon"><i class="ti-layout-grid2-alt"></i></span>
-                    <span class="pcoded-mtext" data-i18n="nav.basic-components.main">Payment</span>
+                    <span class="pcoded-micon"><i class="fa fa-credit-card" aria-hidden="true"></i> </span>     
+                    <span class="pcoded-mtext" data-i18n="nav.basic-components.main"> Payment</span>
                     <span class="pcoded-mcaret"></span>
                 </a>
 

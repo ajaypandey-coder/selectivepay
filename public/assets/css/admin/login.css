@@ -1,0 +1,651 @@
+:root {
+    --sp-green: #33b651;
+    --sp-dark-green: #209c40;
+    --sp-grey: #76777a;
+    --sp-dark: #273746;
+    --sp-light: #eff5f7;
+}
+
+.sp-login-page {
+    min-height: 100vh;
+    padding: 30px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5fafc, #eff5f7, #ffffff);
+}
+
+/* Background decoration */
+
+.sp-login-page::before,
+.sp-login-page::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .35;
+    pointer-events: none;
+}
+
+.sp-login-page::before {
+    background: #b9edc5;
+    top: -220px;
+    right: -100px;
+}
+
+.sp-login-page::after {
+    background: #d5e8f2;
+    bottom: -240px;
+    left: -100px;
+}
+
+.sp-login-logo {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 28px;
+    text-align: center;
+    animation: spFadeDown .7s ease both;
+}
+
+.sp-login-logo img {
+    width: 300px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Main card */
+
+.sp-login-card {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 630px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid rgba(51, 182, 81, .12);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(39, 55, 70, .10);
+    position: relative;
+    z-index: 1;
+    animation: spFadeUp .8s ease both;
+}
+
+/* Left section */
+
+.sp-login-left {
+    background: linear-gradient(145deg, #f4fafc, #eaf5f7);
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sp-login-left::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 1px solid rgba(51, 182, 81, .10);
+    top: 25%;
+    left: 10%;
+}
+
+.sp-login-left::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(51, 182, 81, .05);
+    bottom: -100px;
+    right: -60px;
+}
+
+.sp-left-content {
+    position: relative;
+    z-index: 2;
+}
+
+.sp-left-heading {
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--sp-dark);
+    margin-bottom: 12px;
+}
+
+.sp-left-heading span {
+    color: var(--sp-green);
+}
+
+.sp-left-subtitle {
+    font-size: 18px;
+    color: var(--sp-grey);
+    line-height: 1.6;
+    margin-bottom: 45px;
+}
+
+/* CSS payment illustration */
+
+.sp-security-art {
+    height: 285px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sp-shield {
+    width: 190px;
+    height: 215px;
+    background: linear-gradient(145deg, #65dc80, #159e3d);
+    clip-path: polygon(50% 0%, 95% 18%, 90% 65%, 75% 85%, 50% 100%, 25% 85%, 10% 65%, 5% 18%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 12px 15px rgba(51, 182, 81, .25));
+    animation: spFloat 4s ease-in-out infinite;
+}
+
+.sp-shield-inner {
+    width: 160px;
+    height: 180px;
+    border: 3px solid rgba(255, 255, 255, .65);
+    clip-path: polygon(50% 0%, 95% 18%, 90% 65%, 75% 85%, 50% 100%, 25% 85%, 10% 65%, 5% 18%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 70px;
+}
+
+.sp-payment-card {
+    position: absolute;
+    width: 200px;
+    height: 125px;
+    right: 3%;
+    bottom: 5px;
+    background: linear-gradient(135deg, #465765, #263542);
+    border-radius: 15px;
+    transform: rotate(-12deg);
+    box-shadow: 0 15px 25px rgba(39, 55, 70, .22);
+    padding: 20px;
+    color: white;
+    z-index: 2;
+    animation: spCardFloat 5s ease-in-out infinite;
+}
+
+.sp-payment-card i {
+    font-size: 28px;
+    margin-bottom: 2px;
+}
+
+.sp-payment-card span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.sp-success-icon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--sp-green);
+    color: white;
+    border: 5px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    z-index: 3;
+}
+
+.sp-security-note {
+    text-align: center;
+    color: var(--sp-grey);
+    font-size: 14px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.sp-security-note i {
+    color: var(--sp-green);
+    margin-right: 7px;
+    font-size: 17px;
+}
+
+/* Right login section */
+
+.sp-login-right {
+    padding: 55px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid #edf1f3;
+    background: #fff;
+}
+
+.sp-login-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sp-user-icon {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #50d76c, #159e3d);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 15px;
+    box-shadow: 0 8px 18px rgba(51, 182, 81, .20);
+}
+
+.sp-login-heading h3 {
+    color: var(--sp-dark);
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.sp-login-heading p {
+    color: var(--sp-grey);
+    font-size: 15px;
+    margin: 0;
+}
+
+.sp-form-group {
+    margin-bottom: 24px;
+}
+
+.sp-form-group label {
+    color: var(--sp-dark);
+    font-size: 15px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.sp-input-wrapper {
+    position: relative;
+}
+
+.sp-input-wrapper>i {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sp-grey);
+    font-size: 17px;
+    z-index: 2;
+}
+
+.sp-form-control {
+    width: 100%;
+    padding: 10px 45px !important;
+    border: 1px solid #dce5ed !important;
+    border-radius: 11px !important;
+    background: #f6f9fc !important;
+    color: var(--sp-dark) !important;
+    font-size: 15px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: all .3s ease;
+}
+
+.sp-form-control:focus {
+    border-color: var(--sp-green) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 4px rgba(51, 182, 81, .10) !important;
+}
+
+.sp-form-control.form-control-danger {
+    border-color: #dc3545 !important;
+}
+
+.sp-input-error {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.sp-remember {
+    display: flex;
+    align-items: center;
+    margin: 5px 0 28px;
+}
+
+.sp-remember input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--sp-green);
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.sp-remember label {
+    color: var(--sp-grey);
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.sp-login-btn {
+    width: 100%;
+    border: none !important;
+    border-radius: 11px !important;
+    background: linear-gradient(100deg, #38c65a, #209f43) !important;
+    color: #fff !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: .3px;
+    transition: all .3s ease;
+    box-shadow: 0 7px 18px rgba(51, 182, 81, .20);
+}
+
+.sp-login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(51, 182, 81, .30);
+    background: linear-gradient(100deg, #209f43, #38c65a) !important;
+}
+
+.sp-login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+    color: var(--sp-grey);
+    font-size: 13px;
+}
+
+.sp-login-footer i {
+    color: var(--sp-green);
+    font-size: 19px;
+}
+
+/* Animations */
+
+@keyframes spFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spFloat {
+
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, -12px);
+    }
+}
+
+@keyframes spCardFloat {
+
+    0%,
+    100% {
+        transform: rotate(-12deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-9deg) translateY(-8px);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .sp-login-card {
+        max-width: 650px;
+        grid-template-columns: 1fr;
+    }
+
+    .sp-login-left {
+        padding: 35px 30px 20px;
+    }
+
+    .sp-left-heading {
+        font-size: 35px;
+    }
+
+    .sp-left-subtitle {
+        margin-bottom: 15px;
+    }
+
+    .sp-security-art {
+        height: 230px;
+        max-width: 400px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .sp-shield {
+        transform: translateX(-50%) scale(.85);
+    }
+
+    .sp-payment-card {
+        right: 5%;
+        transform: scale(.85) rotate(-12deg);
+    }
+
+    .sp-login-right {
+        padding: 40px 35px;
+        border-left: none;
+        border-top: 1px solid #edf1f3;
+    }
+}
+
+@media (max-width: 575px) {
+    .sp-login-page {
+        padding: 25px 12px;
+    }
+
+    .sp-login-logo {
+        margin-bottom: 20px;
+    }
+
+    .sp-login-logo img {
+        width: 230px;
+    }
+
+    .sp-login-card {
+        border-radius: 17px;
+    }
+
+    .sp-login-left {
+        padding: 30px 22px 10px;
+    }
+
+    .sp-left-heading {
+        font-size: 29px;
+    }
+
+    .sp-left-subtitle {
+        font-size: 15px;
+    }
+
+    .sp-security-art {
+        height: 190px;
+    }
+
+    .sp-shield {
+        transform: translateX(-50%) scale(.7);
+        transform-origin: top center;
+    }
+
+    .sp-payment-card {
+        width: 150px;
+        height: 100px;
+        padding: 13px;
+        right: 0;
+        bottom: 0;
+    }
+
+    .sp-login-right {
+        padding: 35px 22px;
+    }
+
+    .sp-login-heading h3 {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sp-login-logo,
+    .sp-login-card,
+    .sp-shield,
+    .sp-payment-card {
+        animation: none;
+    }
+
+    .sp-login-btn {
+        transition: none;
+    }
+}
+
+
+
+
+
+/* Extra compact modal adjustments */
+
+.modal-dialog {
+    max-width: 650px !important;
+    width: 90% !important;
+    margin: 10px auto !important;
+}
+
+.modal-content {
+    max-height: calc(100dvh - 20px) !important;
+    overflow: hidden !important;
+}
+
+.modal-body {
+    padding: 10px 15px !important;
+    overflow: hidden !important;
+}
+
+/* Reduce icons */
+.modal-body i,
+.modal-header i,
+.modal-footer i {
+    font-size: 14px !important;
+}
+
+.modal-body .fa,
+.modal-body .icofont {
+    font-size: 14px !important;
+}
+
+/* Reduce buttons */
+.modal .btn {
+    padding: 6px 13px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    min-height: 30px !important;
+    border-radius: 5px !important;
+}
+
+/* Reduce button icons */
+.modal .btn i {
+    font-size: 12px !important;
+}
+
+/* Reduce headings */
+.modal-header h4,
+.modal-header h5,
+.modal-body h4,
+.modal-body h5 {
+    font-size: 16px !important;
+    margin: 3px 0 !important;
+}
+
+/* Compact form fields */
+.modal-body .form-control,
+.modal-body select,
+.modal-body textarea {
+    font-size: 12px !important;
+    padding: 5px 9px !important;
+    min-height: 32px !important;
+}
+
+/* Reduce labels and paragraphs */
+.modal-body label {
+    font-size: 12px !important;
+    margin-bottom: 4px !important;
+}
+
+.modal-body p {
+    font-size: 12px !important;
+    margin-bottom: 7px !important;
+}
+
+/* Compact header and footer */
+.modal-header {
+    padding: 8px 14px !important;
+}
+
+.modal-footer {
+    padding: 7px 14px !important;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .modal-dialog {
+        width: 94% !important;
+        margin: 8px auto !important;
+    }
+
+    .modal-body {
+        padding: 8px 10px !important;
+    }
+
+    .modal .btn {
+        padding: 5px 9px !important;
+        font-size: 11px !important;
+    }
+}

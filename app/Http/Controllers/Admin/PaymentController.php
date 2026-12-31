@@ -102,7 +102,7 @@ class PaymentController extends Controller
 
                     $dateStr = ($payment->processed_at ?? $payment->created_at)?->format('M d, Y h:i A') ?? '-';
 
-                    $actionHtml = '<button type="button" class="btn btn-sm btn-outline-primary view-payment-btn"
+                    $actionHtml = '<button type="button" class="btn btn-sm waves-effect waves-light hor-grd btn-grd-primary  view-payment-btn"
                         data-id="' . e($payment->id) . '" title="View Payment Details">
                         <i class="fa fa-eye"></i> View
                     </button>';
