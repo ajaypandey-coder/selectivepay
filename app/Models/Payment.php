@@ -27,4 +27,19 @@ class Payment extends Model
         // Include soft-deleted merchants so historical payments always keep store context
         return $this->belongsTo(Merchant::class)->withTrashed();
     }
+
+
+    protected static function booted(): void
+    {
+        // Automatically maintain blind index hash whenever valor_txn_id changes
+        static::saving(function (Payment $payment) {
+            if ($payment->isDirty('valor_txn_id') && !empty($payment->valor_txn_id)) {
+                $payment->valor_txn_hash = hash_hmac(
+                    'sha256',
+                    (string) $payment->valor_txn_id,
+                    (string) config('app.key')
+                );
+            }
+        });
+    }
 }

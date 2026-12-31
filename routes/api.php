@@ -1,7 +1,10 @@
 <?PHP
+
 use App\Http\Controllers\Api\V1\PartnerController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\Internal\ValorWebhookController;
+
 
 // Public/Onboarding registration route
 Route::prefix('v1/selective-pay')
@@ -45,3 +48,7 @@ Route::prefix('v1/selective-pay')
             ->middleware('sp.auth');
     });
 
+
+// Internal processor webhook endpoint (hidden from clients)
+Route::post('/internal/webhooks/valor', [ValorWebhookController::class, 'handle'])
+    ->middleware('throttle:120,1');

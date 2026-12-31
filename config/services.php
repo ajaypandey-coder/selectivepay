@@ -41,11 +41,12 @@ return [
         'admin_ips'    => array_filter(explode(',', (string) env('SELECTIVE_PAY_ADMIN_IPS', ''))),
     ],
     'valor' => [
-        'mock' => env('VALOR_MOCK', true),
-        'base_url' => env('VALOR_BASE_URL'),
-        'app_id' => env('VALOR_APP_ID'),
-        'app_key' => env('VALOR_APP_KEY'),
-        'epi' => env('VALOR_EPI'),
+        'mock'           => env('VALOR_MOCK', true),
+        'base_url'       => env('VALOR_BASE_URL'),
+        'app_id'         => env('VALOR_APP_ID'),
+        'app_key'        => env('VALOR_APP_KEY'),
+        'epi'            => env('VALOR_EPI'),
+        'webhook_secret' => env('VALOR_WEBHOOK_SECRET'),
     ],
 
 ];
